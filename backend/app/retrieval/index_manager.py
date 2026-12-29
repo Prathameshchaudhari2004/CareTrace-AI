@@ -23,7 +23,6 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-import faiss
 import numpy as np
 from sqlalchemy import select
 from sqlalchemy.orm import Session

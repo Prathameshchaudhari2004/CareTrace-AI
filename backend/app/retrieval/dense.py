@@ -17,14 +17,16 @@ import json
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-import faiss
 import numpy as np
-import sentence_transformers
-import torch
 
 from app.core.logging_utils import get_logger
 from app.retrieval.bm25 import ChunkRecord, RetrievalHit
+
+if TYPE_CHECKING:
+    import faiss
+    import sentence_transformers
 
 logger = get_logger(__name__)
 
@@ -107,6 +109,10 @@ class DenseRetriever:
 
     def _ensure_model(self) -> sentence_transformers.SentenceTransformer:
         if self._model is None:
+            import faiss
+            import sentence_transformers
+            import torch
+
             logger.info("Loading embedding model %s on %s ...", self.model_name, self.device)
             self._model = sentence_transformers.SentenceTransformer(self.model_name, device=self.device)
             self.max_seq_length = int(self._model.max_seq_length)
@@ -244,6 +250,8 @@ class DenseRetriever:
             normalize_embeddings=True,
         ).astype(np.float32, copy=False)
 
+        import faiss
+
         index = faiss.IndexFlatIP(emb.shape[1])
         index.add(emb)
 
@@ -305,6 +313,8 @@ class DenseRetriever:
                 return DenseSearchExecution([], 0, round(enc_ms, 4), round(search_ms, 4), round(total_ms, 4))
 
             # Use FAISS IDSelectorBatch for exact scoped search if available, else subset matrix
+            import faiss
+
             id_arr = np.asarray(allowed_indices, dtype=np.int64)
             params = faiss.SearchParameters(sel=faiss.IDSelectorBatch(id_arr))
             fetch_k = min(len(allowed_indices), max(top_k * max_fetch_multiplier, top_k + 64) if deduplicate_by_document else top_k)
@@ -360,6 +370,8 @@ class DenseRetriever:
     def save(self, target_dir: Path) -> None:
         if not self.is_built or self._index is None or self._embeddings is None:
             raise RuntimeError("Cannot save DenseRetriever before build().")
+        import faiss
+
         target_dir.mkdir(parents=True, exist_ok=True)
         faiss.write_index(self._index, str(target_dir / "index.faiss"))
         np.save(str(target_dir / "embeddings.npy"), self._embeddings)
@@ -392,6 +404,8 @@ class DenseRetriever:
         self.indexing_time_ms = meta.get("indexing_time_ms", 0.0)
         if meta.get("token_report"):
             self.token_report = TokenLengthReport(**meta["token_report"])
+
+        import faiss
 
         self._index = faiss.read_index(str(target_dir / "index.faiss"))
         self._embeddings = np.load(str(target_dir / "embeddings.npy"))
