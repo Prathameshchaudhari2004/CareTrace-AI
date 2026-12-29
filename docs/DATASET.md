@@ -30,7 +30,7 @@ NFCorpus is **free for academic and research use**. Queries and relevance judgme
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | `train` | 2,590 | 110,575 | 110,575 | 0 | 42.69 | 1 / 1,363 | Unused in Phase 1–2 (reserved if needed) |
 | `dev` | 324 | 11,385 | 10,864 | 521 | 35.14 | 1 / 919 | **Experimentation, failure analysis, and tuning** |
-| `test` | 323 | 12,334 | 11,758 | 576 | 38.19 | 1 / 475 | **LOCKED held-out evaluation split** |
+| `test` | 323 | 12,334 | 11,758 | 576 | 38.19 | 1 / 475 | **Held-out test split (evaluated once: `run_20261229_143058_36f82e`)** |
 
 - Verified query ID overlap: `train/dev = 0`, `train/test = 0`, `dev/test = 0`.
 - Missing corpus IDs or missing query IDs across all splits: `0`.

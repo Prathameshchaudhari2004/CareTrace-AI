@@ -85,7 +85,7 @@ Real Playwright Chromium captures from the live local backend (`docs/screenshots
 - **Synthetic Healthcare Fixtures (`data/synthetic/`):** Clearly labeled fictional discharge summaries, CSV labs, prescriptions, referrals, scanned PNG/PDF notes, policies, conflict v1/v2 versions, and prompt-injection tests (`synthetic_demo`, `synthetic_demo_v2` clean cohort, `policy_demo`, `conflict_demo`).
 - **RAG Evaluation Fixtures (`data/evaluation/`):** `rag_abstention_dev.json` (`12q`), `rag_eval_v1_frozen.json` (`62q`, frozen SHA-256 `992190002bcb4f4f...`), `rag_eval_v2_independent.json` (`24q`, clean unseen SHA-256 `db15010e7eddf6ec...`).
 
-See [docs/DATASET.md](docs/DATASET.md).
+See [docs/DATASET.md](docs/DATASET.md) and [data/evaluation/DATA_LICENSE_NOTICE.md](data/evaluation/DATA_LICENSE_NOTICE.md) (*academic/research-only terms for BEIR NFCorpus / NutritionFacts.org queries & qrels; corpus abstracts downloaded via script, not committed*).
 
 ---
 
