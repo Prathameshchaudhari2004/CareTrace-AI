@@ -1,0 +1,7 @@
+SYNTHETIC DEMONSTRATION DOCUMENT — FICTIONAL DATA — NOT A REAL PATIENT RECORD
+
+Outpatient Referral Letter (SYNTHETIC - Clean Fixture v2)
+Patient ID: SYN-P002 | Date: 2026-02-03 | Referring Service: Fictional Family Medicine
+Target Clinic: Fictional Pulmonology Service
+
+Reason for Referral (Synthetic): Fictional patient SYN-P002 is referred for evaluation of persistent dry nocturnal cough lasting nine weeks following a resolved upper respiratory illness. No hemoptysis or fever reported in this fictional vignette. Prior trial of inhaled bronchodilator showed partial symptomatic relief only.

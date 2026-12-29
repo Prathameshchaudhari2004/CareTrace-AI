@@ -1,0 +1,960 @@
+{
+  "bm25_isolated_run_id": "run_20261228_094617_c67ab9",
+  "dense_run_id": "run_20261228_095335_967243",
+  "dataset": "BEIR NFCorpus dev (324 queries, 3,633 isolated docs; test locked)",
+  "ranx_validation": {
+    "ranx_available": true,
+    "ranx_version": "unknown",
+    "max_abs_diff": 0.000374,
+    "comparisons": {
+      "precision@1": {
+        "ours": 0.395062,
+        "ranx": 0.395062,
+        "abs_diff": 0.0
+      },
+      "precision@5": {
+        "ours": 0.269753,
+        "ranx": 0.269753,
+        "abs_diff": 0.0
+      },
+      "recall@5": {
+        "ours": 0.080805,
+        "ranx": 0.080805,
+        "abs_diff": 0.0
+      },
+      "recall@10": {
+        "ours": 0.109858,
+        "ranx": 0.109858,
+        "abs_diff": 0.0
+      },
+      "hit_rate@5": {
+        "ours": 0.561728,
+        "ranx": 0.561728,
+        "abs_diff": 0.0
+      },
+      "hit_rate@10": {
+        "ours": 0.623457,
+        "ranx": 0.623457,
+        "abs_diff": 0.0
+      },
+      "mrr@10": {
+        "ours": 0.467755,
+        "ranx": 0.467755,
+        "abs_diff": 0.0
+      },
+      "ndcg@10": {
+        "ours": 0.267263,
+        "ranx": 0.266889,
+        "abs_diff": 0.000374
+      }
+    }
+  },
+  "phase2_global_vs_isolated_bm25": {
+    "global_run_id": "run_20261228_090232_fc8b86",
+    "isolated_run_id": "run_20261228_094617_c67ab9",
+    "changed_top10_order_count": 12,
+    "changed_top10_examples": [
+      {
+        "query_id": "PLAIN-122",
+        "query_text": "Citrus to Reduce Muscle Fatigue",
+        "old_top3": [
+          "MED-3157",
+          "MED-3893",
+          "MED-4392"
+        ],
+        "new_top3": [
+          "MED-3157",
+          "MED-3893",
+          "MED-4392"
+        ]
+      },
+      {
+        "query_id": "PLAIN-1287",
+        "query_text": "grapefruit juice",
+        "old_top3": [
+          "MED-3209",
+          "MED-3206",
+          "MED-3202"
+        ],
+        "new_top3": [
+          "MED-3209",
+          "MED-3206",
+          "MED-3202"
+        ]
+      },
+      {
+        "query_id": "PLAIN-132",
+        "query_text": "Can We Fight the Blues With Greens?",
+        "old_top3": [
+          "MED-2098",
+          "MED-3726",
+          "MED-2900"
+        ],
+        "new_top3": [
+          "MED-2098",
+          "MED-3726",
+          "MED-2900"
+        ]
+      },
+      {
+        "query_id": "PLAIN-2439",
+        "query_text": "From Table to Able: Combating Disabling Diseases with Food",
+        "old_top3": [
+          "MED-4484",
+          "MED-3236",
+          "MED-4127"
+        ],
+        "new_top3": [
+          "MED-4484",
+          "MED-3236",
+          "MED-4127"
+        ]
+      },
+      {
+        "query_id": "PLAIN-247",
+        "query_text": "How Do Plant-Based Diets Fight Cancer?",
+        "old_top3": [
+          "MED-1991",
+          "MED-2824",
+          "MED-4831"
+        ],
+        "new_top3": [
+          "MED-1991",
+          "MED-2824",
+          "MED-4831"
+        ]
+      },
+      {
+        "query_id": "PLAIN-279",
+        "query_text": "Latest in Clinical Nutrition Volume 10 Now on DVD",
+        "old_top3": [
+          "MED-4674",
+          "MED-4599",
+          "MED-1439"
+        ],
+        "new_top3": [
+          "MED-4599",
+          "MED-4674",
+          "MED-1439"
+        ]
+      },
+      {
+        "query_id": "PLAIN-2819",
+        "query_text": "Potassium and Autoimmune Disease",
+        "old_top3": [
+          "MED-3706",
+          "MED-4106",
+          "MED-4107"
+        ],
+        "new_top3": [
+          "MED-3706",
+          "MED-4106",
+          "MED-4103"
+        ]
+      },
+      {
+        "query_id": "PLAIN-3140",
+        "query_text": "Stool Size Matters",
+        "old_top3": [
+          "MED-1038",
+          "MED-4980",
+          "MED-3694"
+        ],
+        "new_top3": [
+          "MED-1038",
+          "MED-4980",
+          "MED-3694"
+        ]
+      },
+      {
+        "query_id": "PLAIN-32",
+        "query_text": "Peeks Behind the Egg Industry Curtain",
+        "old_top3": [
+          "MED-958",
+          "MED-2884",
+          "MED-5124"
+        ],
+        "new_top3": [
+          "MED-958",
+          "MED-2884",
+          "MED-5124"
+        ]
+      },
+      {
+        "query_id": "PLAIN-3240",
+        "query_text": "Is Homeopathy Just Placebo?",
+        "old_top3": [
+          "MED-3758",
+          "MED-4840",
+          "MED-5172"
+        ],
+        "new_top3": [
+          "MED-3758",
+          "MED-4840",
+          "MED-5172"
+        ]
+      }
+    ],
+    "metric_deltas": {
+      "precision@1": 0.0,
+      "precision@5": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit_rate@5": 0.0,
+      "hit_rate@10": 0.0,
+      "mrr": 0.005098,
+      "mrr@10": -0.000228,
+      "ndcg@10": -1e-06
+    }
+  },
+  "dense_token_length_report": {
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "max_seq_length": 256,
+    "total_documents": 3633,
+    "exceeding_count": 2864,
+    "exceeding_pct": 78.83,
+    "max_doc_tokens": 2375,
+    "p95_doc_tokens": 556,
+    "mean_doc_tokens": 355.48,
+    "total_indexed_windows": 7358,
+    "overflow_strategy": "sliding_window"
+  },
+  "dense_model_versions": {
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "max_seq_length": "256",
+    "embedding_dim": "384",
+    "torch": "2.16.0+cpu",
+    "sentence_transformers": "3.4.1",
+    "faiss": "1.16.1"
+  },
+  "timing_methodology": "Each retriever was warmed up with 1 query before benchmarking. Dense latency separates SentenceTransformer CPU query encoding from FAISS IndexFlatIP search. Full-corpus depth (3,633 docs) was retrieved per query so MRR reflects complete ranking, distinct from MRR@10.",
+  "metrics_comparison": {
+    "bm25_isolated": {
+      "precision@1": 0.395062,
+      "precision@3": 0.314815,
+      "precision@5": 0.269753,
+      "precision@10": 0.210494,
+      "recall@1": 0.029884,
+      "recall@3": 0.059347,
+      "recall@5": 0.080805,
+      "recall@10": 0.109858,
+      "hit_rate@1": 0.395062,
+      "hit_rate@3": 0.512346,
+      "hit_rate@5": 0.561728,
+      "hit_rate@10": 0.623457,
+      "mrr": 0.473081,
+      "mrr@10": 0.467755,
+      "ndcg@5": 0.293631,
+      "ndcg@10": 0.267263,
+      "mean_latency_ms": 19.0491,
+      "p50_latency_ms": 7.9254,
+      "p95_latency_ms": 47.7958,
+      "queries_per_second": 42.58,
+      "failure_count_total": 142,
+      "no_relevant_in_top_10": 122,
+      "ranked_too_low_6_to_10": 20,
+      "zero_hit_queries": 25,
+      "full_ranking_mrr_computed": true,
+      "index_disk_bytes": 12271251,
+      "peak_rss_mb": 536.44
+    },
+    "dense_minilm": {
+      "precision@1": 0.429012,
+      "precision@3": 0.333333,
+      "precision@5": 0.3,
+      "precision@10": 0.241667,
+      "recall@1": 0.028382,
+      "recall@3": 0.065628,
+      "recall@5": 0.098568,
+      "recall@10": 0.136716,
+      "hit_rate@1": 0.429012,
+      "hit_rate@3": 0.546296,
+      "hit_rate@5": 0.601852,
+      "hit_rate@10": 0.694444,
+      "mrr": 0.513584,
+      "mrr@10": 0.508038,
+      "ndcg@5": 0.32437,
+      "ndcg@10": 0.301844,
+      "mean_latency_ms": 65.1653,
+      "p50_latency_ms": 61.0257,
+      "p95_latency_ms": 78.8466,
+      "queries_per_second": 12.23,
+      "mean_query_encoding_ms": 15.5536,
+      "p95_query_encoding_ms": 19.7702,
+      "mean_faiss_search_ms": 49.6033,
+      "p95_faiss_search_ms": 59.8327,
+      "failure_count_total": 129,
+      "no_relevant_in_top_10": 99,
+      "ranked_too_low_6_to_10": 30,
+      "zero_hit_queries": 0,
+      "full_ranking_mrr_computed": true,
+      "index_disk_bytes": 32229822,
+      "peak_rss_mb": 1012.84,
+      "process_rss_delta_from_start_mb": 569.87
+    },
+    "bm25_indexing_time_ms": 797.47,
+    "dense_indexing_time_ms": 374522.84,
+    "bm25_disk_mb": 11.7,
+    "dense_disk_mb": 30.74,
+    "rss_start_mb": 442.97,
+    "rss_after_bm25_mb": 536.44,
+    "rss_after_dense_mb": 1012.84
+  },
+  "query_level_summary": {
+    "total_queries": 324,
+    "recovered_failed_to_top5": 37,
+    "regressed_top5_to_failed": 24,
+    "both_succeed_top5": 158,
+    "both_fail_top5": 105,
+    "zero_hit_bm25_recovered_to_top5": 6,
+    "first_rank_improved_dense": 145,
+    "first_rank_worsened_dense": 77,
+    "first_rank_tied": 102
+  },
+  "target_7_queries": [
+    {
+      "query_id": "PLAIN-1049",
+      "query_text": "Dr. David Spence",
+      "bm25_first_rank": null,
+      "dense_first_rank": 1597,
+      "bm25_ndcg10": 0.0,
+      "dense_ndcg10": 0.0,
+      "bm25_top3": [
+        [
+          "MED-1712",
+          "Dietary restriction reduces insulin-like growth factor ",
+          0
+        ],
+        [
+          "MED-2510",
+          "Comparative and meta-analytic insights into life extens",
+          0
+        ],
+        [
+          "MED-2498",
+          "Dietary Restriction, Growth Factors and Aging: from yea",
+          0
+        ]
+      ],
+      "dense_top3": [
+        [
+          "MED-1097",
+          "Moses Maimonides: medieval physician and scholar.",
+          0
+        ],
+        [
+          "MED-3755",
+          "Can deceiving patients be morally acceptable?",
+          0
+        ],
+        [
+          "MED-1350",
+          "A Pill for the Ill? Patients\u2019 Reports of Their Experien",
+          0
+        ]
+      ]
+    },
+    {
+      "query_id": "PLAIN-1065",
+      "query_text": "Dr. Walter Kempner",
+      "bm25_first_rank": null,
+      "dense_first_rank": 1,
+      "bm25_ndcg10": 0.0,
+      "dense_ndcg10": 0.325974,
+      "bm25_top3": [
+        [
+          "MED-1712",
+          "Dietary restriction reduces insulin-like growth factor ",
+          0
+        ],
+        [
+          "MED-2510",
+          "Comparative and meta-analytic insights into life extens",
+          0
+        ],
+        [
+          "MED-2498",
+          "Dietary Restriction, Growth Factors and Aging: from yea",
+          0
+        ]
+      ],
+      "dense_top3": [
+        [
+          "MED-1097",
+          "Moses Maimonides: medieval physician and scholar.",
+          1
+        ],
+        [
+          "MED-728",
+          "Barriers to providing nutrition counseling cited by phy",
+          0
+        ],
+        [
+          "MED-5343",
+          "Managing medical mistakes: ideology, insularity and acc",
+          0
+        ]
+      ]
+    },
+    {
+      "query_id": "PLAIN-1077",
+      "query_text": "dulse",
+      "bm25_first_rank": null,
+      "dense_first_rank": 606,
+      "bm25_ndcg10": 0.0,
+      "dense_ndcg10": 0.0,
+      "bm25_top3": [],
+      "dense_top3": [
+        [
+          "MED-4403",
+          "Identification of cheese mite species inoculated on Mim",
+          0
+        ],
+        [
+          "MED-1219",
+          "Diverse Sources of C. difficile Infection Identified on",
+          0
+        ],
+        [
+          "MED-4676",
+          "Dietary cholesterol and egg yolks: Not for patients at ",
+          0
+        ]
+      ]
+    },
+    {
+      "query_id": "PLAIN-1171",
+      "query_text": "fennel",
+      "bm25_first_rank": null,
+      "dense_first_rank": 598,
+      "bm25_ndcg10": 0.0,
+      "dense_ndcg10": 0.0,
+      "bm25_top3": [],
+      "dense_top3": [
+        [
+          "MED-4720",
+          "Opiate receptor: demonstration in nervous tissue.",
+          0
+        ],
+        [
+          "MED-3810",
+          "Christmas gingerbread (Lebkuchen) and Christmas cheer--",
+          0
+        ],
+        [
+          "MED-3606",
+          "Radioprotective effects of Zingiber officinale Roscoe (",
+          0
+        ]
+      ]
+    },
+    {
+      "query_id": "PLAIN-1949",
+      "query_text": "Prozac",
+      "bm25_first_rank": null,
+      "dense_first_rank": 1,
+      "bm25_ndcg10": 0.0,
+      "dense_ndcg10": 0.684837,
+      "bm25_top3": [],
+      "dense_top3": [
+        [
+          "MED-1348",
+          "Initial Severity and Antidepressant Benefits: A Meta-An",
+          1
+        ],
+        [
+          "MED-1010",
+          "Treatment-emergent sexual dysfunction related to antide",
+          0
+        ],
+        [
+          "MED-5334",
+          "Protein-source tryptophan as an efficacious treatment f",
+          0
+        ]
+      ]
+    },
+    {
+      "query_id": "PLAIN-1971",
+      "query_text": "quercitin",
+      "bm25_first_rank": null,
+      "dense_first_rank": 2,
+      "bm25_ndcg10": 0.0,
+      "dense_ndcg10": 0.275847,
+      "bm25_top3": [],
+      "dense_top3": [
+        [
+          "MED-3543",
+          "Dietary inhibitors of monoamine oxidase A.",
+          0
+        ],
+        [
+          "MED-3475",
+          "Effect of variety, processing, and storage on the flavo",
+          1
+        ],
+        [
+          "MED-1407",
+          "The Mediterranean Diet: A History of Health",
+          0
+        ]
+      ]
+    },
+    {
+      "query_id": "PLAIN-1108",
+      "query_text": "endocannabinoids",
+      "bm25_first_rank": null,
+      "dense_first_rank": 1,
+      "bm25_ndcg10": 0.0,
+      "dense_ndcg10": 0.765361,
+      "bm25_top3": [],
+      "dense_top3": [
+        [
+          "MED-4721",
+          "Cannabinoid receptor localization in brain.",
+          1
+        ],
+        [
+          "MED-4719",
+          "Tea catechins' affinity for human cannabinoid receptors",
+          1
+        ],
+        [
+          "MED-952",
+          "Cannabis and the lung.",
+          0
+        ]
+      ]
+    }
+  ],
+  "examples": {
+    "dense_wins_bm25_fails": [
+      {
+        "query_id": "PLAIN-1065",
+        "query_text": "Dr. Walter Kempner",
+        "bm25_first_rank": null,
+        "dense_first_rank": 1,
+        "bm25_ndcg10": 0.0,
+        "dense_ndcg10": 0.325974,
+        "bm25_top1": "MED-1712",
+        "bm25_top1_title": "Dietary restriction reduces insulin-like growth factor I levels, which modulates apoptosis, cell proliferation, and tumor progression in p53-defici...",
+        "bm25_top1_passage": "Dietary restriction reduces insulin-like growth factor I levels, which modulates apoptosis, cell proliferation, and tumor progression in p53-defici... Diet contributes to over one-third of cancer d...",
+        "bm25_top1_rel": 0,
+        "dense_top1": "MED-1097",
+        "dense_top1_title": "Moses Maimonides: medieval physician and scholar.",
+        "dense_top1_passage": "Moses Maimonides: medieval physician and scholar. Moses Maimonides (1135-1204), physician and philosopher, was the greatest Jewish thinker of the Middle Ages. Faced with a life of persecution, exil...",
+        "dense_top1_rel": 1,
+        "expected_sample": [
+          "MED-1097 (g=1): Moses Maimonides: medieval physician and scholar.",
+          "MED-1655 (g=1): An archaeologic dig: a rice-fruit diet reverses ECG changes "
+        ]
+      },
+      {
+        "query_id": "PLAIN-1108",
+        "query_text": "endocannabinoids",
+        "bm25_first_rank": null,
+        "dense_first_rank": 1,
+        "bm25_ndcg10": 0.0,
+        "dense_ndcg10": 0.765361,
+        "bm25_top1": null,
+        "bm25_top1_title": "",
+        "bm25_top1_passage": "",
+        "bm25_top1_rel": 0,
+        "dense_top1": "MED-4721",
+        "dense_top1_title": "Cannabinoid receptor localization in brain.",
+        "dense_top1_passage": "Cannabinoid receptor localization in brain. [3H]CP 55,940, a radiolabeled synthetic cannabinoid, which is 10-100 times more potent in vivo than delta 9-tetrahydrocannabinol, was used to characteriz...",
+        "dense_top1_rel": 1,
+        "expected_sample": [
+          "MED-4719 (g=1): Tea catechins' affinity for human cannabinoid receptors.",
+          "MED-4720 (g=1): Opiate receptor: demonstration in nervous tissue."
+        ]
+      },
+      {
+        "query_id": "PLAIN-1235",
+        "query_text": "galactose",
+        "bm25_first_rank": null,
+        "dense_first_rank": 1,
+        "bm25_ndcg10": 0.0,
+        "dense_ndcg10": 0.33916,
+        "bm25_top1": "MED-2355",
+        "bm25_top1_title": "Delayed Anaphylaxis to Red Meat in Patients with IgE Specific for Galactose alpha-1,3-Galactose (alpha-gal)",
+        "bm25_top1_passage": "Delayed Anaphylaxis to Red Meat in Patients with IgE Specific for Galactose alpha-1,3-Galactose (alpha-gal) Anaphylaxis is a severe allergic reaction that can be rapidly progressing and fatal. In i...",
+        "bm25_top1_rel": 0,
+        "dense_top1": "MED-1341",
+        "dense_top1_title": "Skeletal health in adult patients with classic galactosemia.",
+        "dense_top1_passage": "Skeletal health in adult patients with classic galactosemia. SUMMARY: This study evaluated bone health in adults with galactosemia. Associations between bone mineral density (BMD) and nutritional a...",
+        "dense_top1_rel": 1,
+        "expected_sample": [
+          "MED-1337 (g=1): Milk intake and risk of hip fracture in men and women: a met",
+          "MED-1338 (g=1): Milk intake and risk of mortality and fractures in women and"
+        ]
+      },
+      {
+        "query_id": "PLAIN-1515",
+        "query_text": "limonin",
+        "bm25_first_rank": null,
+        "dense_first_rank": 1,
+        "bm25_ndcg10": 0.0,
+        "dense_ndcg10": 0.302602,
+        "bm25_top1": null,
+        "bm25_top1_title": "",
+        "bm25_top1_passage": "",
+        "bm25_top1_rel": 0,
+        "dense_top1": "MED-4392",
+        "dense_top1_title": "Citrus limonoids: analysis, bioactivity, and biomedical prospects.",
+        "dense_top1_passage": "Citrus limonoids: analysis, bioactivity, and biomedical prospects. Limonoids are a prominent group of secondary metabolites in citrus fruit. The bitter character of some compounds in this group has...",
+        "dense_top1_rel": 1,
+        "expected_sample": [
+          "MED-4391 (g=1): Lifestyle related causes of cancer and chemoprevention throu",
+          "MED-4392 (g=1): Citrus limonoids: analysis, bioactivity, and biomedical pros"
+        ]
+      },
+      {
+        "query_id": "PLAIN-1949",
+        "query_text": "Prozac",
+        "bm25_first_rank": null,
+        "dense_first_rank": 1,
+        "bm25_ndcg10": 0.0,
+        "dense_ndcg10": 0.684837,
+        "bm25_top1": null,
+        "bm25_top1_title": "",
+        "bm25_top1_passage": "",
+        "bm25_top1_rel": 0,
+        "dense_top1": "MED-1348",
+        "dense_top1_title": "Initial Severity and Antidepressant Benefits: A Meta-Analysis of Data Submitted to the Food and Drug Administration",
+        "dense_top1_passage": "Initial Severity and Antidepressant Benefits: A Meta-Analysis of Data Submitted to the Food and Drug Administration Background Meta-analyses of antidepressant medications have reported only modest ...",
+        "dense_top1_rel": 1,
+        "expected_sample": [
+          "MED-1342 (g=1): The Efficacy of Paroxetine and Placebo in Treating Anxiety a",
+          "MED-1343 (g=1): Selective publication of antidepressant trials and its influ"
+        ]
+      },
+      {
+        "query_id": "PLAIN-2091",
+        "query_text": "sinusitis",
+        "bm25_first_rank": null,
+        "dense_first_rank": 1,
+        "bm25_ndcg10": 0.0,
+        "dense_ndcg10": 1.0,
+        "bm25_top1": "MED-2812",
+        "bm25_top1_title": "Molecular mechanisms of curcumin action: gene expression.",
+        "bm25_top1_passage": "Molecular mechanisms of curcumin action: gene expression. Curcumin derived from the tropical plant Curcuma longa has a long history of use as a dietary agent, food preservative, and in traditional ...",
+        "bm25_top1_rel": 0,
+        "dense_top1": "MED-4564",
+        "dense_top1_title": "Acute rhinosinusitis in adults.",
+        "dense_top1_passage": "Acute rhinosinusitis in adults. Rhinosinusitis is one of the most common conditions for which patients seek medical care. Subtypes of rhinosinusitis include acute, subacute, recurrent acute, and ch...",
+        "dense_top1_rel": 1,
+        "expected_sample": [
+          "MED-4563 (g=1): Nasal saline irrigations for the symptoms of chronic rhinosi",
+          "MED-4564 (g=1): Acute rhinosinusitis in adults."
+        ]
+      }
+    ],
+    "bm25_wins_dense_fails": [
+      {
+        "query_id": "PLAIN-1087",
+        "query_text": "Easter Island",
+        "bm25_first_rank": 1,
+        "dense_first_rank": 104,
+        "bm25_ndcg10": 0.235046,
+        "dense_ndcg10": 0.0,
+        "bm25_top1": "MED-2521",
+        "bm25_top1_title": "Rapamycin (AY-22,989), a new antifungal antibiotic. I. Taxonomy of the producing streptomycete and isolation of the active principle.",
+        "bm25_top1_passage": "Rapamycin (AY-22,989), a new antifungal antibiotic. I. Taxonomy of the producing streptomycete and isolation of the active principle. A streptomycete was isolated from an Easter Island soil sample ...",
+        "bm25_top1_rel": 1,
+        "dense_top1": "MED-1376",
+        "dense_top1_title": "Sociodemographic and Lifestyle Statistics of Oldest Old People (>80 Years) Living in Ikaria Island: The Ikaria Study",
+        "dense_top1_passage": "Sociodemographic and Lifestyle Statistics of Oldest Old People (>80 Years) Living in Ikaria Island: The Ikaria Study Background. There are places around the world where people live longer and they ...",
+        "dense_top1_rel": 0,
+        "expected_sample": [
+          "MED-2513 (g=1): Insights into the beneficial effect of caloric/ dietary rest",
+          "MED-2514 (g=1): Why human lifespan is rapidly increasing: solving \"longevity"
+        ]
+      },
+      {
+        "query_id": "PLAIN-1620",
+        "query_text": "methylmalonic acid",
+        "bm25_first_rank": 1,
+        "dense_first_rank": 87,
+        "bm25_ndcg10": 0.671386,
+        "dense_ndcg10": 0.0,
+        "bm25_top1": "MED-4513",
+        "bm25_top1_title": "Diagnostic accuracy of holotranscobalamin, methylmalonic acid, serum cobalamin, and other indicators of tissue vitamin B\u2081\u2082 status in the elderly.",
+        "bm25_top1_passage": "Diagnostic accuracy of holotranscobalamin, methylmalonic acid, serum cobalamin, and other indicators of tissue vitamin B\u2081\u2082 status in the elderly. BACKGROUND: Vitamin B\u2081\u2082 deficiency is common among ...",
+        "bm25_top1_rel": 1,
+        "dense_top1": "MED-3808",
+        "dense_top1_title": "Risk assessment of consumption of methylchavicol and tarragon: the genotoxic potential in vivo and in vitro.",
+        "dense_top1_passage": "Risk assessment of consumption of methylchavicol and tarragon: the genotoxic potential in vivo and in vitro. Methylchavicol (or estragole), a natural flavouring substance present in tarragon, was c...",
+        "dense_top1_rel": 0,
+        "expected_sample": [
+          "MED-4511 (g=1): Metabolic vitamin B12 status on a mostly raw vegan diet with",
+          "MED-4512 (g=1): Oral cobalamin remains medicine's best kept secret."
+        ]
+      },
+      {
+        "query_id": "PLAIN-382",
+        "query_text": "Is vanilla almond milk healthy?",
+        "bm25_first_rank": 2,
+        "dense_first_rank": 52,
+        "bm25_ndcg10": 0.423469,
+        "dense_ndcg10": 0.0,
+        "bm25_top1": "MED-2774",
+        "bm25_top1_title": "Milk stimulates growth of prostate cancer cells in culture.",
+        "bm25_top1_passage": "Milk stimulates growth of prostate cancer cells in culture. Concern has been expressed about the fact that cows' milk contains estrogens and could stimulate the growth of hormone-sensitive tumors. ...",
+        "bm25_top1_rel": 0,
+        "dense_top1": "MED-4298",
+        "dense_top1_title": "Effects of almond consumption on the reduction of LDL-cholesterol: a discussion of potential mechanisms and future research directions.",
+        "dense_top1_passage": "Effects of almond consumption on the reduction of LDL-cholesterol: a discussion of potential mechanisms and future research directions. Diet plays a seminal role in the prevention and treatment of ...",
+        "dense_top1_rel": 0,
+        "expected_sample": [
+          "MED-873 (g=2): Apoptosis and cell cycle arrest of human colorectal cancer c",
+          "MED-874 (g=2): Vanillin enhances TRAIL-induced apoptosis in cancer cells th"
+        ]
+      },
+      {
+        "query_id": "PLAIN-965",
+        "query_text": "Cornell",
+        "bm25_first_rank": 1,
+        "dense_first_rank": 31,
+        "bm25_ndcg10": 0.274876,
+        "dense_ndcg10": 0.0,
+        "bm25_top1": "MED-4615",
+        "bm25_top1_title": "Diet, lifestyle, and the etiology of coronary artery disease: the Cornell China study.",
+        "bm25_top1_passage": "Diet, lifestyle, and the etiology of coronary artery disease: the Cornell China study. Investigators collected and analyzed mortality data for >50 diseases, including 7 different cancers, from 65 c...",
+        "bm25_top1_rel": 1,
+        "dense_top1": "MED-761",
+        "dense_top1_title": "The counseling practices of internists.",
+        "dense_top1_passage": "The counseling practices of internists. OBJECTIVES: To determine the counseling practices of a group of internists in the areas of smoking, exercise, and alcohol and seat belt use, and to determine...",
+        "dense_top1_rel": 0,
+        "expected_sample": [
+          "MED-4247 (g=1): Can lifestyle changes reverse coronary heart disease? The Li",
+          "MED-4523 (g=1): Lipophilic and hydrophilic antioxidant capacities of common "
+        ]
+      },
+      {
+        "query_id": "PLAIN-206",
+        "query_text": "Foods That May Block Cancer Formation",
+        "bm25_first_rank": 1,
+        "dense_first_rank": 30,
+        "bm25_ndcg10": 0.220092,
+        "dense_ndcg10": 0.0,
+        "bm25_top1": "MED-5065",
+        "bm25_top1_title": "Anthocyanin-rich grape extract blocks breast cell DNA damage.",
+        "bm25_top1_passage": "Anthocyanin-rich grape extract blocks breast cell DNA damage. Anthocyanins, belonging to the flavonoid family of phytochemicals, have received attention as agents that may have potential in prevent...",
+        "bm25_top1_rel": 1,
+        "dense_top1": "MED-4095",
+        "dense_top1_title": "Mortality from Western cancers rose dramatically among African-Americans during the 20th century: are dietary animal products to blame?",
+        "dense_top1_passage": "Mortality from Western cancers rose dramatically among African-Americans during the 20th century: are dietary animal products to blame? Statistics compiled by the National Cancer Institute indicate...",
+        "dense_top1_rel": 0,
+        "expected_sample": [
+          "MED-4047 (g=1): Determination of total phenolic content and antioxidant acti",
+          "MED-4049 (g=1): Intervention of human breast cell carcinogenesis chronically"
+        ]
+      },
+      {
+        "query_id": "PLAIN-1536",
+        "query_text": "lovastatin",
+        "bm25_first_rank": 1,
+        "dense_first_rank": 17,
+        "bm25_ndcg10": 0.220092,
+        "dense_ndcg10": 0.0,
+        "bm25_top1": "MED-4540",
+        "bm25_top1_title": "Marked variability of monacolin levels in commercial red yeast rice products: buyer beware!",
+        "bm25_top1_passage": "Marked variability of monacolin levels in commercial red yeast rice products: buyer beware! BACKGROUND: Red yeast rice (RYR) is a widely available dietary supplement used by millions of patients as...",
+        "bm25_top1_rel": 1,
+        "dense_top1": "MED-1429",
+        "dense_top1_title": "Thematic review series: the pathogenesis of atherosclerosis. An interpretive history of the cholesterol controversy, part V: the discovery of the s...",
+        "dense_top1_passage": "Thematic review series: the pathogenesis of atherosclerosis. An interpretive history of the cholesterol controversy, part V: the discovery of the s... The first four reviews in this series (Steinbe...",
+        "dense_top1_rel": 0,
+        "expected_sample": [
+          "MED-3199 (g=1): Potential risks resulting from fruit/vegetable-drug interact",
+          "MED-3200 (g=1): Prospective study of grapefruit intake and risk of breast ca"
+        ]
+      }
+    ],
+    "both_fail": [
+      {
+        "query_id": "PLAIN-1049",
+        "query_text": "Dr. David Spence",
+        "bm25_first_rank": null,
+        "dense_first_rank": 1597,
+        "bm25_ndcg10": 0.0,
+        "dense_ndcg10": 0.0,
+        "bm25_top1": "MED-1712",
+        "bm25_top1_title": "Dietary restriction reduces insulin-like growth factor I levels, which modulates apoptosis, cell proliferation, and tumor progression in p53-defici...",
+        "bm25_top1_passage": "Dietary restriction reduces insulin-like growth factor I levels, which modulates apoptosis, cell proliferation, and tumor progression in p53-defici... Diet contributes to over one-third of cancer d...",
+        "bm25_top1_rel": 0,
+        "dense_top1": "MED-1097",
+        "dense_top1_title": "Moses Maimonides: medieval physician and scholar.",
+        "dense_top1_passage": "Moses Maimonides: medieval physician and scholar. Moses Maimonides (1135-1204), physician and philosopher, was the greatest Jewish thinker of the Middle Ages. Faced with a life of persecution, exil...",
+        "dense_top1_rel": 0,
+        "expected_sample": [
+          "MED-4676 (g=1): Dietary cholesterol and egg yolks: Not for patients at risk ",
+          "MED-4892 (g=1): Egg Consumption and Risk of Type 2 Diabetes in Men and Women"
+        ]
+      },
+      {
+        "query_id": "PLAIN-1077",
+        "query_text": "dulse",
+        "bm25_first_rank": null,
+        "dense_first_rank": 606,
+        "bm25_ndcg10": 0.0,
+        "dense_ndcg10": 0.0,
+        "bm25_top1": null,
+        "bm25_top1_title": "",
+        "bm25_top1_passage": "",
+        "bm25_top1_rel": 0,
+        "dense_top1": "MED-4403",
+        "dense_top1_title": "Identification of cheese mite species inoculated on Mimolette and Milbenkase cheese through cryogenic scanning electron microscopy.",
+        "dense_top1_passage": "Identification of cheese mite species inoculated on Mimolette and Milbenkase cheese through cryogenic scanning electron microscopy. Samples of Mimolette (France) and Milbenkase (Germany) cheeses tr...",
+        "dense_top1_rel": 0,
+        "expected_sample": [
+          "MED-3441 (g=1): Marine edible algae as disease preventers.",
+          "MED-3442 (g=1): A case-control study on seaweed consumption and the risk of "
+        ]
+      },
+      {
+        "query_id": "PLAIN-1097",
+        "query_text": "Eggbeaters",
+        "bm25_first_rank": null,
+        "dense_first_rank": 1542,
+        "bm25_ndcg10": 0.0,
+        "dense_ndcg10": 0.0,
+        "bm25_top1": null,
+        "bm25_top1_title": "",
+        "bm25_top1_passage": "",
+        "bm25_top1_rel": 0,
+        "dense_top1": "MED-5124",
+        "dense_top1_title": "Egg Consumption and Cardiovascular Disease and Mortality The Physicians' Health Study",
+        "dense_top1_passage": "Egg Consumption and Cardiovascular Disease and Mortality The Physicians' Health Study Background Reduction in dietary cholesterol is recommended to prevent cardiovascular disease (CVD). Although eg...",
+        "dense_top1_rel": 0,
+        "expected_sample": [
+          "MED-4687 (g=1): Vegetarian diets and public health: biomarker and redox conn",
+          "MED-4689 (g=1): The total antioxidant content of more than 3100 foods, bever"
+        ]
+      },
+      {
+        "query_id": "PLAIN-1118",
+        "query_text": "energy",
+        "bm25_first_rank": 12,
+        "dense_first_rank": 7,
+        "bm25_ndcg10": 0.0,
+        "dense_ndcg10": 0.136985,
+        "bm25_top1": "MED-2718",
+        "bm25_top1_title": "Energy Balance and Obesity",
+        "bm25_top1_passage": "Energy Balance and Obesity This paper describes the interplay among energy intake, energy expenditure and body energy stores and illustrates how an understanding of energy balance can help develop ...",
+        "bm25_top1_rel": 0,
+        "dense_top1": "MED-2718",
+        "dense_top1_title": "Energy Balance and Obesity",
+        "dense_top1_passage": "Energy Balance and Obesity This paper describes the interplay among energy intake, energy expenditure and body energy stores and illustrates how an understanding of energy balance can help develop ...",
+        "dense_top1_rel": 0,
+        "expected_sample": [
+          "MED-2966 (g=1): Plasma antioxidant capacity changes following a meal as a me",
+          "MED-2967 (g=1): Atherogenesis: a postprandial phenomenon."
+        ]
+      },
+      {
+        "query_id": "PLAIN-1140",
+        "query_text": "European Food Safety Authority",
+        "bm25_first_rank": 833,
+        "dense_first_rank": 271,
+        "bm25_ndcg10": 0.0,
+        "dense_ndcg10": 0.0,
+        "bm25_top1": "MED-4418",
+        "bm25_top1_title": "Toxicology and risk assessment of coumarin: focus on human data.",
+        "bm25_top1_passage": "Toxicology and risk assessment of coumarin: focus on human data. Coumarin is a secondary phytochemical with hepatotoxic and carcinogenic properties. For the carcinogenic effect, a genotoxic mechani...",
+        "bm25_top1_rel": 0,
+        "dense_top1": "MED-1144",
+        "dense_top1_title": "Perceived risks of conventional and organic produce: pesticides, pathogens, and natural toxins.",
+        "dense_top1_passage": "Perceived risks of conventional and organic produce: pesticides, pathogens, and natural toxins. Public risk perceptions and demand for safer food are important factors shaping agricultural producti...",
+        "dense_top1_rel": 0,
+        "expected_sample": [
+          "MED-1557 (g=1): Intake of fatty acids in general populations worldwide does ",
+          "MED-1558 (g=1): Recommended dietary reference intakes, nutritional goals and"
+        ]
+      }
+    ],
+    "both_succeed": [
+      {
+        "query_id": "PLAIN-1",
+        "query_text": "Why Deep Fried Foods May Cause Cancer",
+        "bm25_first_rank": 1,
+        "dense_first_rank": 1,
+        "bm25_ndcg10": 0.304331,
+        "dense_ndcg10": 0.232343,
+        "bm25_top1": "MED-2418",
+        "bm25_top1_title": "Consumption of deep-fried foods and risk of prostate cancera,b",
+        "bm25_top1_passage": "Consumption of deep-fried foods and risk of prostate cancera,b Background Evidence suggests that high-heat cooking methods may increase the risk of prostate cancer (PCa). The addition of oil/fat, a...",
+        "bm25_top1_rel": 2,
+        "dense_top1": "MED-4070",
+        "dense_top1_title": "Intake of fried meat and risk of cancer: a follow-up study in Finland.",
+        "dense_top1_passage": "Intake of fried meat and risk of cancer: a follow-up study in Finland. It has been suggested that mutagens in fried meat may be involved in the cancer process. Therefore the relationships between i...",
+        "dense_top1_rel": 1,
+        "expected_sample": [
+          "MED-2416 (g=2): Chronic intake of potato chips in humans increases the produ",
+          "MED-2417 (g=2): Empirically derived dietary patterns and risk of postmenopau"
+        ]
+      },
+      {
+        "query_id": "PLAIN-101",
+        "query_text": "How to Treat Multiple Sclerosis With Diet",
+        "bm25_first_rank": 1,
+        "dense_first_rank": 1,
+        "bm25_ndcg10": 0.5231,
+        "dense_ndcg10": 0.582686,
+        "bm25_top1": "MED-3252",
+        "bm25_top1_title": "The molecular basis of nutritional intervention in multiple sclerosis: a narrative review.",
+        "bm25_top1_passage": "The molecular basis of nutritional intervention in multiple sclerosis: a narrative review. It is commonly accepted that nutrition is one of the possible environmental factors involved in the pathog...",
+        "bm25_top1_rel": 1,
+        "dense_top1": "MED-3249",
+        "dense_top1_title": "Effect of low saturated fat diet in early and late cases of multiple sclerosis.",
+        "dense_top1_passage": "Effect of low saturated fat diet in early and late cases of multiple sclerosis. 144 multiple sclerosis patients took a low-fat diet for 34 years. For each of three categories of neurological disabi...",
+        "dense_top1_rel": 2,
+        "expected_sample": [
+          "MED-3247 (g=2): Evidence Report: The efficacy and safety of mitoxantrone (No",
+          "MED-3248 (g=2): Retinal arterial changes correlate with cerebral small-vesse"
+        ]
+      },
+      {
+        "query_id": "PLAIN-1017",
+        "query_text": "detoxification",
+        "bm25_first_rank": 5,
+        "dense_first_rank": 4,
+        "bm25_ndcg10": 0.151397,
+        "dense_ndcg10": 0.231773,
+        "bm25_top1": "MED-2608",
+        "bm25_top1_title": "In vitro antimutagenicity of curcumin against environmental mutagens.",
+        "bm25_top1_passage": "In vitro antimutagenicity of curcumin against environmental mutagens. The effects of curcumin, the yellow pigment of the spice, turmeric (Curcuma longa) on the mutagenicity of several environmental...",
+        "bm25_top1_rel": 0,
+        "dense_top1": "MED-1961",
+        "dense_top1_title": "Reducing exposure to dioxins and related compounds through foods in the next generation.",
+        "dense_top1_passage": "Reducing exposure to dioxins and related compounds through foods in the next generation. Dioxins and related compounds are undesirable and unintended contaminants in the food supply, and dietary in...",
+        "dense_top1_rel": 0,
+        "expected_sample": [
+          "MED-2098 (g=1): Steam cooking significantly improves in vitro bile acid bind",
+          "MED-2164 (g=1): How common is the most common adult movement disorder? Updat"
+        ]
+      },
+      {
+        "query_id": "PLAIN-1027",
+        "query_text": "dietary guidelines",
+        "bm25_first_rank": 1,
+        "dense_first_rank": 1,
+        "bm25_ndcg10": 0.510716,
+        "dense_ndcg10": 0.68045,
+        "bm25_top1": "MED-3718",
+        "bm25_top1_title": "American Cancer Society Guidelines on Nutrition and Physical Activity for cancer prevention: reducing the risk of cancer with healthy food choices ...",
+        "bm25_top1_passage": "American Cancer Society Guidelines on Nutrition and Physical Activity for cancer prevention: reducing the risk of cancer with healthy food choices ... The American Cancer Society (ACS) publishes Nu...",
+        "bm25_top1_rel": 1,
+        "dense_top1": "MED-2765",
+        "dense_top1_title": "The value of current nutrition information.",
+        "dense_top1_passage": "The value of current nutrition information. To prevent or delay the occurrence of chronic diseases, scientific bodies from the cardiologic and oncologic disciplines have made recommendations regard...",
+        "dense_top1_rel": 1,
+        "expected_sample": [
+          "MED-1428 (g=1): Optimal low-density lipoprotein is 50 to 70 mg/dl: lower is ",
+          "MED-1429 (g=1): Thematic review series: the pathogenesis of atherosclerosis."
+        ]
+      }
+    ]
+  }
+}

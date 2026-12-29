@@ -1,0 +1,53 @@
+name: Full Model Evaluation (Manual)
+
+# Separated from lightweight CI so routine PRs never download PyTorch,
+# Sentence Transformers, FAISS indexes, or Cross-Encoder weights.
+on:
+  workflow_dispatch:
+    inputs:
+      run_nfcorpus_dev:
+        description: "Run BEIR NFCorpus dev benchmark (requires downloaded dataset)"
+        type: boolean
+        default: false
+      run_rag_v2:
+        description: "Run clean unseen 24q RAG v2 validation"
+        type: boolean
+        default: true
+
+jobs:
+  full-evaluation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CPU ML stack
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -r backend/requirements.txt sentence-transformers faiss-cpu ranx snowballstemmer
+
+      - name: Run RAG v2 independent validation
+        if: ${{ inputs.run_rag_v2 }}
+        run: |
+          python scripts/build_phase6_fixtures.py
+          python scripts/run_phase6_experiments.py
+
+      - name: Run NFCorpus dev benchmark (optional)
+        if: ${{ inputs.run_nfcorpus_dev }}
+        run: |
+          python scripts/download_nfcorpus.py
+          python scripts/run_phase4_experiments.py
+
+      - name: Upload evaluation artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: caretrace-eval-reports
+          path: reports/
+          if-no-files-found: warn

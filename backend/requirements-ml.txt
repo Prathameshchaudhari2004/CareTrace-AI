@@ -1,0 +1,10 @@
+# CareTrace AI - Optional ML & Neural Retrieval Dependencies (Phase 3-5)
+# Installed separately to keep lightweight CI and Phase 1-2 fast and RAM-friendly.
+# For CPU-only PyTorch (recommended on laptops without CUDA):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+sentence-transformers>=3.2.0,<4.0.0
+faiss-cpu>=1.9.0,<2.0.0
+ranx>=0.3.20,<1.0.0
+# Optional LLM SDK (only if using Gemini provider)
+# google-genai>=0.3.0

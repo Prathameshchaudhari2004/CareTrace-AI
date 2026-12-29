@@ -1,0 +1,10 @@
+SYNTHETIC DEMONSTRATION DOCUMENT — FICTIONAL DATA — NOT A REAL PATIENT RECORD
+
+Discharge Summary Record (Conflict Test Version A)
+Patient ID: SYN-P001 | Admission: 2026-01-12 | Discharge: 2026-01-15
+Discharge documentation states fictional patient SYN-P001 completed inpatient monitoring on 2026-01-15.
+
+---
+Discharge Addendum (Conflict Test Version B)
+Patient ID: SYN-P001 | Admission: 2026-01-12 | Discharge: 2026-01-18
+Administrative addendum records a revised discharge date of 2026-01-18 for the same admission encounter.

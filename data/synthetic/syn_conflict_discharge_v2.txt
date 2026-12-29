@@ -1,0 +1,5 @@
+SYNTHETIC DEMONSTRATION DOCUMENT — FICTIONAL DATA — NOT A REAL PATIENT RECORD
+
+Discharge Summary Administrative Addendum (SYNTHETIC)
+Patient ID: SYN-P001 | Admission: 2026-01-12 | Discharge: 2026-01-18
+Note: Conflicting recorded discharge date (2026-01-18 vs 2026-01-15) preserved strictly for contradiction detection testing.

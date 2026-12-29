@@ -1,0 +1,74 @@
+{
+  "dataset_name": "BEIR NFCorpus",
+  "source_url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/nfcorpus.zip",
+  "archive_sha256": "efe5be03f8c5b86a5870102d0599d227c8c6e2484328e68c6522560385671b0b",
+  "archive_size_bytes": 2448432,
+  "downloaded_at": "2026-12-28T09:02:00.251007+00:00",
+  "license_and_terms": "Free for academic and research use (Boteva et al., ECIR 2016). Queries/judgments derive from NutritionFacts.org; corpus documents are predominantly PubMed abstracts. Commercial/non-academic reuse of NutritionFacts.org content requires permission from NutritionFacts.org.",
+  "citation": "Boteva, V., Gholipour, D., Sokolov, A., & Riezler, S. (2016). A Full-Text Learning to Rank Dataset for Medical Information Retrieval. ECIR 2016.",
+  "limitations": [
+    "Documents are biomedical/nutrition science PubMed abstracts, NOT clinical EHR patient records.",
+    "Queries are consumer-health/nutrition questions harvested from NutritionFacts.org, which may not reflect hospital discharge or insurance claim terminology.",
+    "Relevance judgments are graded 1 (relevant via indirect link) and 2 (highly relevant via direct link); non-listed pairs are assumed unjudged/irrelevant.",
+    "Some queries have many relevant abstracts while others have only 1-2, affecting Recall@K variance."
+  ],
+  "corpus": {
+    "document_count": 3633,
+    "empty_titles": 0,
+    "empty_texts": 0,
+    "mean_word_count": 233.77,
+    "median_word_count": 237,
+    "min_word_count": 17,
+    "max_word_count": 1481
+  },
+  "queries_total_file": 3237,
+  "splits": {
+    "train": {
+      "query_count": 2590,
+      "qrel_pairs": 110575,
+      "grade_distribution": {
+        "1": 110575
+      },
+      "avg_relevant_docs_per_query": 42.69,
+      "min_relevant_docs_per_query": 1,
+      "max_relevant_docs_per_query": 1363,
+      "missing_corpus_ids": 0,
+      "missing_query_ids": 0
+    },
+    "dev": {
+      "query_count": 324,
+      "qrel_pairs": 11385,
+      "grade_distribution": {
+        "1": 10864,
+        "2": 521
+      },
+      "avg_relevant_docs_per_query": 35.14,
+      "min_relevant_docs_per_query": 1,
+      "max_relevant_docs_per_query": 919,
+      "missing_corpus_ids": 0,
+      "missing_query_ids": 0
+    },
+    "test": {
+      "query_count": 323,
+      "qrel_pairs": 12334,
+      "grade_distribution": {
+        "1": 11758,
+        "2": 576
+      },
+      "avg_relevant_docs_per_query": 38.19,
+      "min_relevant_docs_per_query": 1,
+      "max_relevant_docs_per_query": 475,
+      "missing_corpus_ids": 0,
+      "missing_query_ids": 0
+    }
+  },
+  "split_overlap": {
+    "train_dev": 0,
+    "train_test": 0,
+    "dev_test": 0
+  },
+  "evaluation_protocol": {
+    "development_split": "dev (used for experimentation, failure analysis, and hyperparameter selection)",
+    "held_out_test_split": "test (LOCKED - evaluate only once after final configuration is selected)"
+  }
+}

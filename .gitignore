@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Local databases & runtime data
+data/raw/
+data/processed/
+data/uploads/
+data/backups/
+data/caretrace.db
+data/caretrace.db-*
+data/.caretrace_dev_pids.json
+*.sqlite
+*.sqlite3
+*.pkl
+*.faiss
+*.npy
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/playwright-report/
+frontend/test-results/
+playwright-report/
+test-results/
+
+# Logs & temp
+logs/
+*.log
+.DS_Store
+Thumbs.db
+.cache/
+hf_cache/
+models_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Pre-refinement duplicate screenshots (final captures live in docs/screenshots/*.png)
+docs/screenshots/before/

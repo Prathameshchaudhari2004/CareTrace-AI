@@ -1,0 +1,13 @@
+{
+  "fixture_name": "rag_eval_v2_independent",
+  "sha256": "db15010e7eddf6ec15f7cc57e9993019028df5a66b640dd404323e421ca88a75",
+  "question_count": 24,
+  "category_counts": {
+    "direct_factual": 6,
+    "document_trust": 2,
+    "follow_up": 2,
+    "isolation": 4,
+    "multi_document": 4,
+    "unanswerable": 6
+  }
+}

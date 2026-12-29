@@ -1,0 +1,16 @@
+metric_key,metric_label,kind,dev_324q,test_323q,abs_diff_test_minus_dev,rel_pct_change
+precision@1,Precision@1,quality,0.469136,0.47678,0.007644,1.63
+precision@5,Precision@5,quality,0.324074,0.331889,0.007815,2.41
+precision@10,Precision@10,quality,0.261728,0.256347,-0.005381,-2.06
+recall@5,Recall@5,quality,0.104582,0.135961,0.031379,30.0
+recall@10,Recall@10,quality,0.148518,0.169826,0.021308,14.35
+hit_rate@5,Hit Rate@5,quality,0.645062,0.662539,0.017477,2.71
+hit_rate@10,Hit Rate@10,quality,0.719136,0.721362,0.002226,0.31
+mrr@10,MRR@10,quality,0.550707,0.556262,0.005555,1.01
+ndcg@5,nDCG@5,quality,0.356865,0.386035,0.02917,8.17
+ndcg@10,nDCG@10,quality,0.332812,0.352793,0.019981,6.0
+grade2_micro_recall@10,Grade-2 Micro Recall@10,quality,0.378119,0.333333,-0.044786,-11.84
+mean_latency_ms,Mean Latency (ms),latency,35.0948,31.7397,-3.3551,-9.56
+p50_latency_ms,P50 Latency (ms),latency,33.332,30.6826,-2.6494,-7.95
+p95_latency_ms,P95 Latency (ms),latency,53.4388,42.2808,-11.158,-20.88
+queries_per_second,Throughput (queries/s),throughput,28.19,31.15,2.96,10.5

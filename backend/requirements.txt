@@ -1,0 +1,29 @@
+# CareTrace AI - Core Backend Dependencies (Phase 1-2)
+# Tested target: Python 3.11
+
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+pydantic>=2.9.0,<3.0.0
+pydantic-settings>=2.6.0,<3.0.0
+sqlalchemy>=2.0.35,<3.0.0
+python-multipart>=0.0.12,<1.0.0
+httpx>=0.27.0,<1.0.0
+psutil>=6.0.0,<7.0.0
+
+# Data & scientific basics
+pandas>=2.2.2,<3.0.0
+numpy>=1.26.4,<2.3.0
+scikit-learn>=1.5.2,<2.0.0
+
+# Document processing & OCR wrapper
+PyMuPDF>=1.24.10,<2.0.0
+Pillow>=10.4.0,<12.0.0
+pytesseract>=0.3.13,<1.0.0
+beautifulsoup4>=4.12.3,<5.0.0
+
+# Lexical retrieval baseline & clinical stemming tokenizer
+rank-bm25>=0.2.2,<1.0.0
+snowballstemmer>=2.2.0,<3.0.0
+
+# Testing
+pytest>=8.3.0,<9.0.0

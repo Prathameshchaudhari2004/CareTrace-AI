@@ -1,0 +1,91 @@
+{
+  "fixture_name": "rag_abstention_dev",
+  "authored_synthetic": true,
+  "note": "Separate development fixture for inspecting abstention thresholds. Never merged into frozen eval.",
+  "questions": [
+    {
+      "id": "AB-01",
+      "question": "What was the discharge blood pressure for SYN-P001?",
+      "collection_id": "synthetic_demo",
+      "patient_scope": "SYN-P001",
+      "should_abstain": false
+    },
+    {
+      "id": "AB-02",
+      "question": "What is the HbA1c result for SYN-P001?",
+      "collection_id": "synthetic_demo",
+      "patient_scope": "SYN-P001",
+      "should_abstain": false
+    },
+    {
+      "id": "AB-03",
+      "question": "How many days in advance is prior authorization required?",
+      "collection_id": "policy_demo",
+      "patient_scope": null,
+      "should_abstain": false
+    },
+    {
+      "id": "AB-04",
+      "question": "What is the peak expiratory flow for SYN-P002?",
+      "collection_id": "synthetic_demo",
+      "patient_scope": "SYN-P002",
+      "should_abstain": false
+    },
+    {
+      "id": "AB-05",
+      "question": "What is the creatinine value on 2026-01-15 for SYN-P001?",
+      "collection_id": "synthetic_demo",
+      "patient_scope": "SYN-P001",
+      "should_abstain": false
+    },
+    {
+      "id": "AB-06",
+      "question": "What was SYN-P001's admission date?",
+      "collection_id": "synthetic_demo",
+      "patient_scope": "SYN-P001",
+      "should_abstain": false
+    },
+    {
+      "id": "AB-07",
+      "question": "What is the MRI brain tumor staging for SYN-P001?",
+      "collection_id": "synthetic_demo",
+      "patient_scope": "SYN-P001",
+      "should_abstain": true
+    },
+    {
+      "id": "AB-08",
+      "question": "What is the dental insurance copay for root canals?",
+      "collection_id": "policy_demo",
+      "patient_scope": null,
+      "should_abstain": true
+    },
+    {
+      "id": "AB-09",
+      "question": "What is SYN-P001's blood type and Rh factor?",
+      "collection_id": "synthetic_demo",
+      "patient_scope": "SYN-P001",
+      "should_abstain": true
+    },
+    {
+      "id": "AB-10",
+      "question": "What was the airline flight number in the discharge packet?",
+      "collection_id": "synthetic_demo",
+      "patient_scope": "SYN-P001",
+      "should_abstain": true
+    },
+    {
+      "id": "AB-11",
+      "question": "What chemotherapy protocol was ordered for SYN-P002?",
+      "collection_id": "synthetic_demo",
+      "patient_scope": "SYN-P002",
+      "should_abstain": true
+    },
+    {
+      "id": "AB-12",
+      "question": "What is the hospital cafeteria menu for Tuesday?",
+      "collection_id": "policy_demo",
+      "patient_scope": null,
+      "should_abstain": true
+    }
+  ]
+}

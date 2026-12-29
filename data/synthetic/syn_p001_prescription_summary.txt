@@ -1,0 +1,9 @@
+SYNTHETIC DEMONSTRATION DOCUMENT — FICTIONAL DATA — NOT A REAL PATIENT RECORD
+
+Prescription / Medication Reconciliation Summary (SYNTHETIC)
+Patient ID: SYN-P001 | Effective Date: 2026-01-15
+
+1. Fictional Medication A (loop diuretic template) - dose adjusted on discharge, morning schedule.
+2. Fictional Medication B (ACE inhibitor template) - continued at prior outpatient dose; recheck renal panel in 7 days.
+3. Fictional Medication C (statin template) - evening administration continued.
+Allergies recorded in template: No known drug allergies (fictional).

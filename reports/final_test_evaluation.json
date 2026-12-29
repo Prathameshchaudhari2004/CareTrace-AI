@@ -1,0 +1,316 @@
+{
+  "report_title": "CareTrace AI - Final Independent Held-Out Test Evaluation",
+  "disclaimer": "Educational research prototype evaluating document retrieval on BEIR NFCorpus (PubMed/NutritionFacts abstracts). Retrieval metrics are NOT clinical accuracy, medical diagnosis accuracy, or evidence of clinical validation / HIPAA compliance.",
+  "executed_at_utc": "2026-12-29T14:30:53.227215+00:00",
+  "run_id": "run_20261229_143058_36f82e",
+  "dev_reference_run_id": "run_20261228_100705_31cfa9",
+  "frozen_config_hash_sha256": "9e60e7500a7e6deab9ad75af4ba17141d1813becb727183f8589452d918f0eb9",
+  "frozen_config": {
+    "strategy": "hybrid_rrf",
+    "bm25_index_relpath": "data/processed/bm25_nfcorpus_clinical_combined.pkl",
+    "bm25_tokenizer": "clinical_combined",
+    "bm25_variant": "okapi",
+    "dense_index_relpath": "data/processed/dense_nfcorpus_minilm_l6_v2_sw",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "dense_overflow_strategy": "sliding_window",
+    "dense_window_stride": 192,
+    "rrf_k": 30,
+    "bm25_depth": 100,
+    "dense_depth": 100,
+    "bm25_weight": 1.0,
+    "dense_weight": 1.0,
+    "cross_encoder_enabled": false,
+    "top_k": 10,
+    "collection_id": "nfcorpus",
+    "dataset_name": "nfcorpus",
+    "split_name": "test",
+    "dev_reference_run_id": "run_20261228_100705_31cfa9",
+    "ndcg_gain_convention": "burges_exponential_(2^rel-1)/log2(rank+1)"
+  },
+  "checksums": {
+    "bm25_index_sha256": "cd50b6cec341661ee2961513a4367bfc4573572d0b0cc2d0d292061e051a22a2",
+    "dense_index_faiss_sha256": "843379c914b72c75407cfb782f2317c76f44c6bd49f08a1bff84fe747c0812d1",
+    "dense_meta_json_sha256": "5cb431731551d0fdaa95724e3f319136f42095bd7b8c43df84ff21b2709275d9",
+    "dataset_manifest_sha256": "617b6a49d8d3eeec7ad87e8606dc64e39054f6bf6fb512254a76e47f45855463",
+    "test_queries_sha256": "7d38dff5d2eafd95c911e8070e699d1af4781ac96069e80e0274c46e5e2dd9aa",
+    "test_qrels_sha256": "fe63addc8639205ee0b6d495ca0a9ee34c02d9d392b30f1e039e58264b8ef827"
+  },
+  "model_and_library_versions": {
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "max_seq_length": "256",
+    "embedding_dim": "384",
+    "torch": "2.16.0+cpu",
+    "sentence_transformers": "3.4.1",
+    "faiss": "1.16.1",
+    "snowballstemmer": "2.2.0",
+    "ranx": "0.3.21"
+  },
+  "hardware_info": {
+    "os": "Windows 10",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+    "cpu_count_logical": 12,
+    "ram_total_gb": 15.73,
+    "ram_available_gb_at_run": 3.48,
+    "python_version": "3.11.15"
+  },
+  "memory_and_storage": {
+    "rss_before_eval_mb": 595.96,
+    "rss_after_eval_mb": 608.61,
+    "peak_rss_mb": 595.96,
+    "combined_index_disk_mb": 41.18
+  },
+  "split_characteristics": {
+    "dev": {
+      "query_count": 324,
+      "avg_relevant_docs_per_query": 35.14,
+      "median_relevant_docs_per_query": 18.5,
+      "min_relevant_docs": 1,
+      "max_relevant_docs": 919,
+      "total_grade2_pairs": 521,
+      "avg_query_words": 3.39,
+      "oracle_recall@5": 0.435051,
+      "oracle_recall@10": 0.60058
+    },
+    "test": {
+      "query_count": 323,
+      "avg_relevant_docs_per_query": 38.19,
+      "median_relevant_docs_per_query": 16.0,
+      "min_relevant_docs": 1,
+      "max_relevant_docs": 475,
+      "total_grade2_pairs": 576,
+      "avg_query_words": 3.29,
+      "oracle_recall@5": 0.462404,
+      "oracle_recall@10": 0.614572
+    }
+  },
+  "test_metrics": {
+    "precision@1": 0.47678,
+    "precision@3": 0.383901,
+    "precision@5": 0.331889,
+    "precision@10": 0.256347,
+    "recall@1": 0.057831,
+    "recall@3": 0.110589,
+    "recall@5": 0.135961,
+    "recall@10": 0.169826,
+    "hit_rate@1": 0.47678,
+    "hit_rate@3": 0.613003,
+    "hit_rate@5": 0.662539,
+    "hit_rate@10": 0.721362,
+    "mrr": 0.556262,
+    "mrr@10": 0.556262,
+    "ndcg@5": 0.386035,
+    "ndcg@10": 0.352793,
+    "mean_latency_ms": 31.7397,
+    "p50_latency_ms": 30.6826,
+    "p95_latency_ms": 42.2808,
+    "queries_per_second": 31.15,
+    "mean_query_encoding_ms": 16.4588,
+    "p95_query_encoding_ms": 20.2891,
+    "mean_faiss_search_ms": 6.0448,
+    "p95_faiss_search_ms": 7.1833,
+    "failure_count_total": 109,
+    "no_relevant_in_top_10": 90,
+    "ranked_too_low_6_to_10": 19,
+    "zero_hit_queries": 0,
+    "full_ranking_mrr_computed": false,
+    "index_disk_bytes": 43182066,
+    "peak_rss_mb": 595.96
+  },
+  "test_grade2_stats": {
+    "queries_with_grade2": 119,
+    "total_grade2_docs": 576,
+    "grade2_hits_at_k": 192,
+    "grade2_micro_recall_at_k": 0.333333,
+    "grade2_macro_recall_at_k": 0.409607
+  },
+  "dev_grade2_stats": {
+    "queries_with_grade2": 115,
+    "total_grade2_docs": 521,
+    "grade2_hits_at_k": 197,
+    "grade2_micro_recall_at_k": 0.378119,
+    "grade2_macro_recall_at_k": 0.480182
+  },
+  "test_timing_breakdown_ms": {
+    "mean_query_encoding_ms": 16.4588,
+    "p50_query_encoding_ms": 16.0424,
+    "p95_query_encoding_ms": 20.2891,
+    "mean_faiss_search_ms": 6.0448,
+    "p50_faiss_search_ms": 6.426,
+    "p95_faiss_search_ms": 7.1833,
+    "target_p95_under_2000ms_met": true
+  },
+  "ranx_cross_validation": {
+    "ranx_metrics": {
+      "precision@1": 0.47678,
+      "precision@5": 0.331889,
+      "precision@10": 0.256347,
+      "recall@5": 0.135961,
+      "recall@10": 0.169826,
+      "hit_rate@5": 0.662539,
+      "hit_rate@10": 0.721362,
+      "mrr@10": 0.556262,
+      "ndcg_burges@5": 0.386035,
+      "ndcg_burges@10": 0.352793
+    },
+    "max_abs_diff": 0.0,
+    "per_metric_abs_diff": {
+      "precision@1": 0.0,
+      "precision@5": 0.0,
+      "precision@10": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit_rate@5": 0.0,
+      "hit_rate@10": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@5": 0.0,
+      "ndcg@10": 0.0
+    }
+  },
+  "dev_vs_test_comparison": [
+    {
+      "metric_key": "precision@1",
+      "metric_label": "Precision@1",
+      "kind": "quality",
+      "dev_324q": 0.469136,
+      "test_323q": 0.47678,
+      "abs_diff_test_minus_dev": 0.007644,
+      "rel_pct_change": 1.63
+    },
+    {
+      "metric_key": "precision@5",
+      "metric_label": "Precision@5",
+      "kind": "quality",
+      "dev_324q": 0.324074,
+      "test_323q": 0.331889,
+      "abs_diff_test_minus_dev": 0.007815,
+      "rel_pct_change": 2.41
+    },
+    {
+      "metric_key": "precision@10",
+      "metric_label": "Precision@10",
+      "kind": "quality",
+      "dev_324q": 0.261728,
+      "test_323q": 0.256347,
+      "abs_diff_test_minus_dev": -0.005381,
+      "rel_pct_change": -2.06
+    },
+    {
+      "metric_key": "recall@5",
+      "metric_label": "Recall@5",
+      "kind": "quality",
+      "dev_324q": 0.104582,
+      "test_323q": 0.135961,
+      "abs_diff_test_minus_dev": 0.031379,
+      "rel_pct_change": 30.0
+    },
+    {
+      "metric_key": "recall@10",
+      "metric_label": "Recall@10",
+      "kind": "quality",
+      "dev_324q": 0.148518,
+      "test_323q": 0.169826,
+      "abs_diff_test_minus_dev": 0.021308,
+      "rel_pct_change": 14.35
+    },
+    {
+      "metric_key": "hit_rate@5",
+      "metric_label": "Hit Rate@5",
+      "kind": "quality",
+      "dev_324q": 0.645062,
+      "test_323q": 0.662539,
+      "abs_diff_test_minus_dev": 0.017477,
+      "rel_pct_change": 2.71
+    },
+    {
+      "metric_key": "hit_rate@10",
+      "metric_label": "Hit Rate@10",
+      "kind": "quality",
+      "dev_324q": 0.719136,
+      "test_323q": 0.721362,
+      "abs_diff_test_minus_dev": 0.002226,
+      "rel_pct_change": 0.31
+    },
+    {
+      "metric_key": "mrr@10",
+      "metric_label": "MRR@10",
+      "kind": "quality",
+      "dev_324q": 0.550707,
+      "test_323q": 0.556262,
+      "abs_diff_test_minus_dev": 0.005555,
+      "rel_pct_change": 1.01
+    },
+    {
+      "metric_key": "ndcg@5",
+      "metric_label": "nDCG@5",
+      "kind": "quality",
+      "dev_324q": 0.356865,
+      "test_323q": 0.386035,
+      "abs_diff_test_minus_dev": 0.02917,
+      "rel_pct_change": 8.17
+    },
+    {
+      "metric_key": "ndcg@10",
+      "metric_label": "nDCG@10",
+      "kind": "quality",
+      "dev_324q": 0.332812,
+      "test_323q": 0.352793,
+      "abs_diff_test_minus_dev": 0.019981,
+      "rel_pct_change": 6.0
+    },
+    {
+      "metric_key": "grade2_micro_recall@10",
+      "metric_label": "Grade-2 Micro Recall@10",
+      "kind": "quality",
+      "dev_324q": 0.378119,
+      "test_323q": 0.333333,
+      "abs_diff_test_minus_dev": -0.044786,
+      "rel_pct_change": -11.84
+    },
+    {
+      "metric_key": "mean_latency_ms",
+      "metric_label": "Mean Latency (ms)",
+      "kind": "latency",
+      "dev_324q": 35.0948,
+      "test_323q": 31.7397,
+      "abs_diff_test_minus_dev": -3.3551,
+      "rel_pct_change": -9.56
+    },
+    {
+      "metric_key": "p50_latency_ms",
+      "metric_label": "P50 Latency (ms)",
+      "kind": "latency",
+      "dev_324q": 33.332,
+      "test_323q": 30.6826,
+      "abs_diff_test_minus_dev": -2.6494,
+      "rel_pct_change": -7.95
+    },
+    {
+      "metric_key": "p95_latency_ms",
+      "metric_label": "P95 Latency (ms)",
+      "kind": "latency",
+      "dev_324q": 53.4388,
+      "test_323q": 42.2808,
+      "abs_diff_test_minus_dev": -11.158,
+      "rel_pct_change": -20.88
+    },
+    {
+      "metric_key": "queries_per_second",
+      "metric_label": "Throughput (queries/s)",
+      "kind": "throughput",
+      "dev_324q": 28.19,
+      "test_323q": 31.15,
+      "abs_diff_test_minus_dev": 2.96,
+      "rel_pct_change": 10.5
+    }
+  ],
+  "dev_online_p95_reference_ms": 46.8,
+  "notes": [
+    "Untouched 323-query BEIR NFCorpus test split executed exactly once.",
+    "Zero hyperparameter tuning or alternative configuration runs performed on test.",
+    "Cross-Encoder reranking remained disabled as approved after Phase 4 dev analysis.",
+    "Query encoding & FAISS warm-up used a non-test dummy query prior to timing.",
+    "BM25/Dense candidate depths=100, top_k=10; MRR equals MRR@10 over returned top-10.",
+    "Dev full-loop P95 in SQLite was 53.4 ms; separate Phase 4 online benchmark recorded 46.8 ms."
+  ]
+}

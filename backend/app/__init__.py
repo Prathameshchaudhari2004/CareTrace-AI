@@ -1,0 +1,1 @@
+"""CareTrace AI backend package."""

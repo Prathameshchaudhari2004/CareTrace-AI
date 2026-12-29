@@ -1,0 +1,15 @@
+{
+  "fixture_name": "rag_eval_v1_frozen",
+  "sha256": "992190002bcb4f4f082078183ec5d4941cf5f466fd9b0a9002150a6b837c80fa",
+  "question_count": 62,
+  "category_counts": {
+    "contradictory": 5,
+    "direct_factual": 15,
+    "document_trust": 5,
+    "follow_up": 8,
+    "isolation": 9,
+    "multi_document": 10,
+    "unanswerable": 10
+  },
+  "frozen_at": "2026-12-28T10:52:07.291720+00:00"
+}

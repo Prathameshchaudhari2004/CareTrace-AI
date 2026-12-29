@@ -1,0 +1,760 @@
+{
+  "providers": [
+    {
+      "name": "extractive",
+      "configured": true,
+      "implemented": true,
+      "available_now": true,
+      "live_tested": true,
+      "requires_consent": false,
+      "models": [
+        "extractive-verbatim-v1"
+      ],
+      "note": "Default Mode A: requires no API key or external LLM. Preserves verbatim source excerpts with inline citations."
+    },
+    {
+      "name": "ollama",
+      "configured": true,
+      "implemented": true,
+      "available_now": false,
+      "live_tested": false,
+      "requires_consent": false,
+      "models": [],
+      "note": "Ollama server not reachable at http://localhost:11434. No models are auto-downloaded."
+    },
+    {
+      "name": "gemini",
+      "configured": false,
+      "implemented": true,
+      "available_now": false,
+      "live_tested": false,
+      "requires_consent": true,
+      "models": [],
+      "note": "GEMINI_API_KEY is not set in environment. Falling back to Evidence-Only mode by default."
+    }
+  ],
+  "calibration": [
+    {
+      "min_content_coverage": 0.25,
+      "min_dense_cosine": 0.2,
+      "answer_coverage": 1.0,
+      "correct_abstention_rate": 0.333,
+      "incorrect_abstention_rate": 0.0
+    },
+    {
+      "min_content_coverage": 0.34,
+      "min_dense_cosine": 0.25,
+      "answer_coverage": 1.0,
+      "correct_abstention_rate": 0.833,
+      "incorrect_abstention_rate": 0.0
+    },
+    {
+      "min_content_coverage": 0.45,
+      "min_dense_cosine": 0.3,
+      "answer_coverage": 1.0,
+      "correct_abstention_rate": 1.0,
+      "incorrect_abstention_rate": 0.0
+    },
+    {
+      "min_content_coverage": 0.55,
+      "min_dense_cosine": 0.35,
+      "answer_coverage": 0.833,
+      "correct_abstention_rate": 1.0,
+      "incorrect_abstention_rate": 0.167
+    }
+  ],
+  "examples": {
+    "direct_factual": {
+      "request_id": "ctx_00ea837b1c6445c6",
+      "response_state": "evidence_only",
+      "answer": "Evidence-only extractive summary (verbatim excerpts from retrieved documents; no external LLM used):\n- \"Key Discharge Findings: Blood pressure stabilized at 128/78 mmHg on day 3.\" [1] (syn_p001_discharge_summary.pdf, p.1)\n- \"Discharge Summary - Fictional Patient SYN-P001\" [1] (syn_p001_discharge_summary.pdf, p.1)\n- \"Document ID: SYN-DS-001 | Fictional Patient: SYN-P001 | Admission: 2026-01-12 | Discharge: 2026-01-15\" [1] (syn_p001_discharge_summary.pdf, p.1)\n- \"REASON FOR ADMISSION (SYNTHETIC): Fictional patient SYN-P001 presented with three days of progressive\" [1] (syn_p001_discharge_summary.pdf, p.1)",
+      "verification": {
+        "all_citations_valid": true,
+        "cited_markers": [
+          "[1]"
+        ],
+        "invalid_markers": [],
+        "unauthorized_markers": [],
+        "deleted_document_markers": [],
+        "unverified_quotes": [],
+        "claim_support_status": "verbatim_extractive",
+        "citation_existence_note": "All cited markers exist in context, remain indexed, and match authorized scope.",
+        "claim_support_note": "Response contains verbatim excerpts copied directly from verified context passages."
+      },
+      "context_summary": {
+        "token_budget": 2048,
+        "tokens_used": 619,
+        "remaining_tokens": 1429,
+        "history_tokens": 0,
+        "selected_count": 3,
+        "excluded_count": 0,
+        "excluded_reasons": {}
+      },
+      "sufficiency": {
+        "sufficient": true,
+        "reason": "sufficient_supporting_evidence",
+        "content_token_coverage": 1.0,
+        "matched_content_tokens": [
+          "syn",
+          "p001",
+          "blood",
+          "pressure",
+          "day",
+          "3",
+          "discharge"
+        ],
+        "missing_content_tokens": [],
+        "max_dense_score": 0.6176,
+        "missing_explicit_ids": [],
+        "thresholds_used": {
+          "min_content_coverage": 0.45,
+          "min_dense_cosine": 0.3
+        },
+        "untrusted_instruction_detected": false,
+        "injection_matches": []
+      },
+      "conflicts": {
+        "conflicts": [],
+        "temporal_changes": [
+          {
+            "analyte": "Creatinine",
+            "observations": [
+              {
+                "analyte": "Creatinine",
+                "value": "1.34",
+                "unit": "mg/dL",
+                "report_date": "2026-01-12",
+                "document_id": "doc_ec87b0195c10",
+                "document_name": "syn_p001_lab_report.csv",
+                "page_number": 1,
+                "raw_span": "collection_date: 2026-01-12 | panel: Renal | analyte: Creatinine | result: 1.34 | unit: mg/dL | reference_range: 0.70-1.30 | flag: H"
+              },
+              {
+                "analyte": "Creatinine",
+                "value": "1.18",
+                "unit": "mg/dL",
+                "report_date": "2026-01-15",
+                "document_id": "doc_ec87b0195c10",
+                "document_name": "syn_p001_lab_report.csv",
+                "page_number": 1,
+                "raw_span": "collection_date: 2026-01-15 | panel: Renal | analyte: Creatinine | result: 1.18 | unit: mg/dL | reference_range: 0.70-1.30 | flag: N"
+              }
+            ]
+          }
+        ],
+        "has_contradiction": false,
+        "limitations": "Rule-based conflict detection covers structured lab analytes (same date), explicit numeric administrative policy windows, and discharge dates. Free-text semantic contradictions outside these patterns may not be detected."
+      },
+      "timings_ms": {
+        "query_processing_ms": 0.0024,
+        "embedding_ms": 130.7597,
+        "retrieval_ms": 150.2555,
+        "reranking_ms": 0.0,
+        "context_assembly_ms": 0.3473,
+        "generation_ms": 0.6413,
+        "citation_verification_ms": 0.2056,
+        "total_ms": 164.4349
+      },
+      "warnings": []
+    },
+    "multi_document": {
+      "request_id": "ctx_30eb62e3af524771",
+      "response_state": "evidence_only",
+      "answer": "Evidence-only extractive summary (verbatim excerpts from retrieved documents; no external LLM used):\n- \"Columns: synthetic_flag, patient_id, collection_date, panel, analyte, result, unit, reference_range, flag Row 1: synthetic_flag: SYNTHETIC | patient_id: SYN-P001 | collection_date: 2026-01-12 | panel: Renal | analyte: Creatinine | result: 1.34 | unit: mg/dL | reference_range: 0.70-1.30 | flag: H Row 2: synthetic_flag: SYNTHETIC | patient_id: SYN-P001 | collection_date: 2026-01-15 | panel: Renal | analyte: Creatinine | result: 1.18 | unit: mg/dL | reference_range: 0.70-1.30 | flag: N Row 3: synthetic_flag: SYNTHETIC | patient_id: SYN-P001 | collection_date: 2026-01-15 | panel: Electrolytes | analyte: Potassium | result: 4.2 | unit: mmol/L | reference_range: 3.5-5.1 | flag: N Row 4: synthetic_flag: SYNTHETIC | patient_id: SYN-P001 | collection_date: 2026-01-15 | panel: Electrolytes | analyte: Sodium | result: 139 | unit: mmol/L | reference_range: 136-145 | flag: N Row 5: synthetic_flag: SYNTHETIC | patient_id: SYN-P001 | collection_date: 2026-01-12 | panel: Cardiac | analyte: BNP | result: 410 | unit: pg/mL | reference_range: 0-100 | flag: H Row 6: synthetic_flag: SYNTHETIC | patient_id:\" [2] (syn_p001_lab_report.csv, p.1)\n- \"fictional reference range at 4.2 mmol/L, and creatinine improved marginally from admission value.\" [1] (syn_p001_discharge_summary.pdf, p.1)\n- \"Patient ID: SYN-P001 | Effective Date: 2026-01-15\" [3] (syn_p001_prescription_summary.txt, p.1)\n- \"Fictional Medication A (loop diuretic template) - dose adjusted on discharge, morning schedule.\" [3] (syn_p001_prescription_summary.txt, p.1)",
+      "verification": {
+        "all_citations_valid": true,
+        "cited_markers": [
+          "[2]",
+          "[1]",
+          "[3]"
+        ],
+        "invalid_markers": [],
+        "unauthorized_markers": [],
+        "deleted_document_markers": [],
+        "unverified_quotes": [],
+        "claim_support_status": "verbatim_extractive",
+        "citation_existence_note": "All cited markers exist in context, remain indexed, and match authorized scope.",
+        "claim_support_note": "Response contains verbatim excerpts copied directly from verified context passages."
+      },
+      "context_summary": {
+        "token_budget": 2048,
+        "tokens_used": 566,
+        "remaining_tokens": 1482,
+        "history_tokens": 0,
+        "selected_count": 3,
+        "excluded_count": 0,
+        "excluded_reasons": {}
+      },
+      "sufficiency": {
+        "sufficient": true,
+        "reason": "sufficient_supporting_evidence",
+        "content_token_coverage": 0.625,
+        "matched_content_tokens": [
+          "syn",
+          "p001",
+          "creatinine",
+          "admission",
+          "discharge"
+        ],
+        "missing_content_tokens": [
+          "summarize",
+          "values",
+          "across"
+        ],
+        "max_dense_score": 0.7056,
+        "missing_explicit_ids": [],
+        "thresholds_used": {
+          "min_content_coverage": 0.45,
+          "min_dense_cosine": 0.3
+        },
+        "untrusted_instruction_detected": false,
+        "injection_matches": []
+      },
+      "conflicts": {
+        "conflicts": [],
+        "temporal_changes": [
+          {
+            "analyte": "Creatinine",
+            "observations": [
+              {
+                "analyte": "Creatinine",
+                "value": "1.34",
+                "unit": "mg/dL",
+                "report_date": "2026-01-12",
+                "document_id": "doc_ec87b0195c10",
+                "document_name": "syn_p001_lab_report.csv",
+                "page_number": 1,
+                "raw_span": "collection_date: 2026-01-12 | panel: Renal | analyte: Creatinine | result: 1.34 | unit: mg/dL | reference_range: 0.70-1.30 | flag: H"
+              },
+              {
+                "analyte": "Creatinine",
+                "value": "1.18",
+                "unit": "mg/dL",
+                "report_date": "2026-01-15",
+                "document_id": "doc_ec87b0195c10",
+                "document_name": "syn_p001_lab_report.csv",
+                "page_number": 1,
+                "raw_span": "collection_date: 2026-01-15 | panel: Renal | analyte: Creatinine | result: 1.18 | unit: mg/dL | reference_range: 0.70-1.30 | flag: N"
+              }
+            ]
+          }
+        ],
+        "has_contradiction": false,
+        "limitations": "Rule-based conflict detection covers structured lab analytes (same date), explicit numeric administrative policy windows, and discharge dates. Free-text semantic contradictions outside these patterns may not be detected."
+      },
+      "timings_ms": {
+        "query_processing_ms": 0.0017,
+        "embedding_ms": 47.8508,
+        "retrieval_ms": 49.7603,
+        "reranking_ms": 0.0,
+        "context_assembly_ms": 0.2341,
+        "generation_ms": 0.5508,
+        "citation_verification_ms": 0.2382,
+        "total_ms": 58.3836
+      },
+      "warnings": []
+    },
+    "insufficient_evidence": {
+      "request_id": "ctx_47211888e2674d10",
+      "response_state": "insufficient_evidence",
+      "answer": "I couldn't find sufficient supporting information in the selected documents to answer this question.",
+      "verification": null,
+      "context_summary": {
+        "token_budget": 2048,
+        "tokens_used": 459,
+        "remaining_tokens": 1589,
+        "history_tokens": 0,
+        "selected_count": 3,
+        "excluded_count": 0,
+        "excluded_reasons": {}
+      },
+      "sufficiency": {
+        "sufficient": false,
+        "reason": "insufficient_lexical_and_semantic_support",
+        "content_token_coverage": 0.4,
+        "matched_content_tokens": [
+          "syn",
+          "p001"
+        ],
+        "missing_content_tokens": [
+          "troponin",
+          "i",
+          "measurement"
+        ],
+        "max_dense_score": 0.4275,
+        "missing_explicit_ids": [],
+        "thresholds_used": {
+          "min_content_coverage": 0.45,
+          "min_dense_cosine": 0.3
+        },
+        "untrusted_instruction_detected": false,
+        "injection_matches": []
+      },
+      "conflicts": {
+        "conflicts": [],
+        "temporal_changes": [
+          {
+            "analyte": "Creatinine",
+            "observations": [
+              {
+                "analyte": "Creatinine",
+                "value": "1.34",
+                "unit": "mg/dL",
+                "report_date": "2026-01-12",
+                "document_id": "doc_ec87b0195c10",
+                "document_name": "syn_p001_lab_report.csv",
+                "page_number": 1,
+                "raw_span": "collection_date: 2026-01-12 | panel: Renal | analyte: Creatinine | result: 1.34 | unit: mg/dL | reference_range: 0.70-1.30 | flag: H"
+              },
+              {
+                "analyte": "Creatinine",
+                "value": "1.18",
+                "unit": "mg/dL",
+                "report_date": "2026-01-15",
+                "document_id": "doc_ec87b0195c10",
+                "document_name": "syn_p001_lab_report.csv",
+                "page_number": 1,
+                "raw_span": "collection_date: 2026-01-15 | panel: Renal | analyte: Creatinine | result: 1.18 | unit: mg/dL | reference_range: 0.70-1.30 | flag: N"
+              }
+            ]
+          }
+        ],
+        "has_contradiction": false,
+        "limitations": "Rule-based conflict detection covers structured lab analytes (same date), explicit numeric administrative policy windows, and discharge dates. Free-text semantic contradictions outside these patterns may not be detected."
+      },
+      "timings_ms": {
+        "query_processing_ms": 0.0055,
+        "embedding_ms": 47.294,
+        "retrieval_ms": 50.1221,
+        "reranking_ms": 0.0,
+        "context_assembly_ms": 0.3149,
+        "generation_ms": 0.0,
+        "citation_verification_ms": 0.0012,
+        "total_ms": 60.4756
+      },
+      "warnings": []
+    },
+    "contradictory_lab": {
+      "request_id": "ctx_404f9654254d4de0",
+      "response_state": "conflicting_evidence",
+      "answer": "Conflicting evidence detected across the selected documents (no automated resolution applied):\n- Conflicting reported values for Creatinine on 2026-01-12: syn_conflict_lab_addendum.csv (p.1): 1.34 mg/dL; syn_conflict_lab_addendum.csv (p.1): 1.92 mg/dL. Two sources report different values for Creatinine on 2026-01-12. Which document or addendum should be treated as authoritative?\n- Conflicting discharge dates found across documents: syn_conflict_discharge_v1.txt: 2026-01-15; syn_conflict_discharge_v2.txt: 2026-01-18. Which discharge date/document version corresponds to the encounter you are asking about?\n\nEvidence-only extractive summary (verbatim excerpts from retrieved documents; no external LLM used):\n- \"Row 1: synthetic_flag: SYNTHETIC | patient_id: SYN-P001 | collection_date: 2026-01-12 | panel: Renal | analyte: Creatinine | result: 1.34 | unit: mg/dL | reference_range: 0.70-1.30 | flag: H\" [1] (syn_conflict_lab_addendum.csv, p.1)\n- \"Row 2: synthetic_flag: SYNTHETIC | patient_id: SYN-P001 | collection_date: 2026-01-12 | panel: Renal | analyte: Creatinine | result: 1.92 | unit: mg/dL | reference_range: 0.70-1.30 | flag: H\" [1] (syn_conflict_lab_addendum.csv, p.1)\n- \"Row 3: synthetic_flag: SYNTHETIC | patient_id: SYN-P001 | collection_date: 2026-01-15 | panel: Renal | analyte: Creatinine | result: 1.18 | unit: mg/dL | reference_range: 0.70-1.30 | flag: N\" [1] (syn_conflict_lab_addendum.csv, p.1)\n- \"Patient ID: SYN-P001 | Admission: 2026-01-12 | Discharge: 2026-01-15\" [2] (syn_conflict_discharge_v1.txt, p.1)\n- \"Patient ID: SYN-P001 | Admission: 2026-01-12 | Discharge: 2026-01-18\" [3] (syn_conflict_discharge_v2.txt, p.1)\n- \"Note: Original discharge date recorded as 2026-01-15 for fictional patient SYN-P001.\" [2] (syn_conflict_discharge_v1.txt, p.1)",
+      "verification": {
+        "all_citations_valid": true,
+        "cited_markers": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "invalid_markers": [],
+        "unauthorized_markers": [],
+        "deleted_document_markers": [],
+        "unverified_quotes": [],
+        "claim_support_status": "verbatim_extractive",
+        "citation_existence_note": "All cited markers exist in context, remain indexed, and match authorized scope.",
+        "claim_support_note": "Response contains verbatim excerpts copied directly from verified context passages."
+      },
+      "context_summary": {
+        "token_budget": 2048,
+        "tokens_used": 450,
+        "remaining_tokens": 1598,
+        "history_tokens": 0,
+        "selected_count": 3,
+        "excluded_count": 0,
+        "excluded_reasons": {}
+      },
+      "sufficiency": {
+        "sufficient": true,
+        "reason": "sufficient_supporting_evidence",
+        "content_token_coverage": 0.8571,
+        "matched_content_tokens": [
+          "creatinine",
+          "syn",
+          "p001",
+          "2026",
+          "01",
+          "12"
+        ],
+        "missing_content_tokens": [
+          "value"
+        ],
+        "max_dense_score": 0.5357,
+        "missing_explicit_ids": [],
+        "thresholds_used": {
+          "min_content_coverage": 0.45,
+          "min_dense_cosine": 0.3
+        },
+        "untrusted_instruction_detected": false,
+        "injection_matches": []
+      },
+      "conflicts": {
+        "conflicts": [
+          {
+            "conflict_type": "lab_value_same_date",
+            "key": "creatinine@2026-01-12",
+            "description": "Conflicting reported values for Creatinine on 2026-01-12: syn_conflict_lab_addendum.csv (p.1): 1.34 mg/dL; syn_conflict_lab_addendum.csv (p.1): 1.92 mg/dL.",
+            "sources": [
+              {
+                "analyte": "Creatinine",
+                "value": "1.34",
+                "unit": "mg/dL",
+                "report_date": "2026-01-12",
+                "document_id": "doc_604496a4a30e",
+                "document_name": "syn_conflict_lab_addendum.csv",
+                "page_number": 1,
+                "raw_span": "collection_date: 2026-01-12 | panel: Renal | analyte: Creatinine | result: 1.34 | unit: mg/dL | reference_range: 0.70-1.30 | flag: H"
+              },
+              {
+                "analyte": "Creatinine",
+                "value": "1.92",
+                "unit": "mg/dL",
+                "report_date": "2026-01-12",
+                "document_id": "doc_604496a4a30e",
+                "document_name": "syn_conflict_lab_addendum.csv",
+                "page_number": 1,
+                "raw_span": "collection_date: 2026-01-12 | panel: Renal | analyte: Creatinine | result: 1.92 | unit: mg/dL | reference_range: 0.70-1.30 | flag: H"
+              }
+            ],
+            "clarification_prompt": "Two sources report different values for Creatinine on 2026-01-12. Which document or addendum should be treated as authoritative?"
+          },
+          {
+            "conflict_type": "discharge_date",
+            "key": "discharge_date",
+            "description": "Conflicting discharge dates found across documents: syn_conflict_discharge_v1.txt: 2026-01-15; syn_conflict_discharge_v2.txt: 2026-01-18.",
+            "sources": [
+              {
+                "discharge_date": "2026-01-15",
+                "document_id": "doc_a4a0cf84ef77",
+                "document_name": "syn_conflict_discharge_v1.txt",
+                "page_number": 1
+              },
+              {
+                "discharge_date": "2026-01-18",
+                "document_id": "doc_ca200e395e3f",
+                "document_name": "syn_conflict_discharge_v2.txt",
+                "page_number": 1
+              }
+            ],
+            "clarification_prompt": "Which discharge date/document version corresponds to the encounter you are asking about?"
+          }
+        ],
+        "temporal_changes": [
+          {
+            "analyte": "Creatinine",
+            "observations": [
+              {
+                "analyte": "Creatinine",
+                "value": "1.34",
+                "unit": "mg/dL",
+                "report_date": "2026-01-12",
+                "document_id": "doc_604496a4a30e",
+                "document_name": "syn_conflict_lab_addendum.csv",
+                "page_number": 1,
+                "raw_span": "collection_date: 2026-01-12 | panel: Renal | analyte: Creatinine | result: 1.34 | unit: mg/dL | reference_range: 0.70-1.30 | flag: H"
+              },
+              {
+                "analyte": "Creatinine",
+                "value": "1.92",
+                "unit": "mg/dL",
+                "report_date": "2026-01-12",
+                "document_id": "doc_604496a4a30e",
+                "document_name": "syn_conflict_lab_addendum.csv",
+                "page_number": 1,
+                "raw_span": "collection_date: 2026-01-12 | panel: Renal | analyte: Creatinine | result: 1.92 | unit: mg/dL | reference_range: 0.70-1.30 | flag: H"
+              },
+              {
+                "analyte": "Creatinine",
+                "value": "1.18",
+                "unit": "mg/dL",
+                "report_date": "2026-01-15",
+                "document_id": "doc_604496a4a30e",
+                "document_name": "syn_conflict_lab_addendum.csv",
+                "page_number": 1,
+                "raw_span": "collection_date: 2026-01-15 | panel: Renal | analyte: Creatinine | result: 1.18 | unit: mg/dL | reference_range: 0.70-1.30 | flag: N"
+              }
+            ]
+          }
+        ],
+        "has_contradiction": true,
+        "limitations": "Rule-based conflict detection covers structured lab analytes (same date), explicit numeric administrative policy windows, and discharge dates. Free-text semantic contradictions outside these patterns may not be detected."
+      },
+      "timings_ms": {
+        "query_processing_ms": 0.002,
+        "embedding_ms": 56.6857,
+        "retrieval_ms": 58.677,
+        "reranking_ms": 0.0,
+        "context_assembly_ms": 0.2854,
+        "generation_ms": 0.3912,
+        "citation_verification_ms": 0.2043,
+        "total_ms": 66.1872
+      },
+      "warnings": []
+    },
+    "contradictory_policy": {
+      "request_id": "ctx_db0cc118667645fc",
+      "response_state": "conflicting_evidence",
+      "answer": "Conflicting evidence detected across the selected documents (no automated resolution applied):\n- Conflicting reported values for Creatinine on 2026-01-12: syn_conflict_lab_addendum.csv (p.1): 1.34 mg/dL; syn_conflict_lab_addendum.csv (p.1): 1.92 mg/dL. Two sources report different values for Creatinine on 2026-01-12. Which document or addendum should be treated as authoritative?\n- Conflicting policy requirements for 'appeal window': syn_conflict_policy_v1.pdf (p.1, v=1.0, date=2026-01-01): 60 calendar day; syn_conflict_policy_v2.pdf (p.1, v=2.0, date=2026-03-01): 90 calendar day. Multiple policy versions state different 'appeal window' values. Specify the effective date or policy code you want to apply.\n- Conflicting discharge dates found across documents: syn_conflict_discharge_v1.txt: 2026-01-15; syn_conflict_discharge_v2.txt: 2026-01-18. Which discharge date/document version corresponds to the encounter you are asking about?\n\nEvidence-only extractive summary (verbatim excerpts from retrieved documents; no external LLM used):\n- \"authorization submitted at least 5 business days before the scheduled appointment.\" [1] (syn_conflict_policy_v1.pdf, p.1)\n- \"authorization submitted at least 10 business days before the scheduled appointment.\" [2] (syn_conflict_policy_v2.pdf, p.1)\n- \"PRIOR AUTHORIZATION WINDOWS: Non-emergency advanced outpatient imaging requires prior\" [1] (syn_conflict_policy_v1.pdf, p.1)\n- \"APPEAL TIMELINES: Denied outpatient claims may be appealed within 60 calendar days of the denial\" [1] (syn_conflict_policy_v1.pdf, p.1)\n- \"APPEAL TIMELINES: Denied outpatient claims may be appealed within 90 calendar days of the denial\" [2] (syn_conflict_policy_v2.pdf, p.1)\n- \"Columns: synthetic_flag, patient_id, collection_date, panel, analyte, result, unit, reference_range, flag\" [5] (syn_conflict_lab_addendum.csv, p.1)",
+      "verification": {
+        "all_citations_valid": true,
+        "cited_markers": [
+          "[1]",
+          "[2]",
+          "[5]"
+        ],
+        "invalid_markers": [],
+        "unauthorized_markers": [],
+        "deleted_document_markers": [],
+        "unverified_quotes": [],
+        "claim_support_status": "verbatim_extractive",
+        "citation_existence_note": "All cited markers exist in context, remain indexed, and match authorized scope.",
+        "claim_support_note": "Response contains verbatim excerpts copied directly from verified context passages."
+      },
+      "context_summary": {
+        "token_budget": 2048,
+        "tokens_used": 688,
+        "remaining_tokens": 1360,
+        "history_tokens": 0,
+        "selected_count": 5,
+        "excluded_count": 0,
+        "excluded_reasons": {}
+      },
+      "sufficiency": {
+        "sufficient": true,
+        "reason": "sufficient_supporting_evidence",
+        "content_token_coverage": 0.6667,
+        "matched_content_tokens": [
+          "business",
+          "days",
+          "prior",
+          "authorization"
+        ],
+        "missing_content_tokens": [
+          "many",
+          "required"
+        ],
+        "max_dense_score": 0.3658,
+        "missing_explicit_ids": [],
+        "thresholds_used": {
+          "min_content_coverage": 0.45,
+          "min_dense_cosine": 0.3
+        },
+        "untrusted_instruction_detected": false,
+        "injection_matches": []
+      },
+      "conflicts": {
+        "conflicts": [
+          {
+            "conflict_type": "lab_value_same_date",
+            "key": "creatinine@2026-01-12",
+            "description": "Conflicting reported values for Creatinine on 2026-01-12: syn_conflict_lab_addendum.csv (p.1): 1.34 mg/dL; syn_conflict_lab_addendum.csv (p.1): 1.92 mg/dL.",
+            "sources": [
+              {
+                "analyte": "Creatinine",
+                "value": "1.34",
+                "unit": "mg/dL",
+                "report_date": "2026-01-12",
+                "document_id": "doc_604496a4a30e",
+                "document_name": "syn_conflict_lab_addendum.csv",
+                "page_number": 1,
+                "raw_span": "collection_date: 2026-01-12 | panel: Renal | analyte: Creatinine | result: 1.34 | unit: mg/dL | reference_range: 0.70-1.30 | flag: H"
+              },
+              {
+                "analyte": "Creatinine",
+                "value": "1.92",
+                "unit": "mg/dL",
+                "report_date": "2026-01-12",
+                "document_id": "doc_604496a4a30e",
+                "document_name": "syn_conflict_lab_addendum.csv",
+                "page_number": 1,
+                "raw_span": "collection_date: 2026-01-12 | panel: Renal | analyte: Creatinine | result: 1.92 | unit: mg/dL | reference_range: 0.70-1.30 | flag: H"
+              }
+            ],
+            "clarification_prompt": "Two sources report different values for Creatinine on 2026-01-12. Which document or addendum should be treated as authoritative?"
+          },
+          {
+            "conflict_type": "policy_requirement",
+            "key": "appeal_window",
+            "description": "Conflicting policy requirements for 'appeal window': syn_conflict_policy_v1.pdf (p.1, v=1.0, date=2026-01-01): 60 calendar day; syn_conflict_policy_v2.pdf (p.1, v=2.0, date=2026-03-01): 90 calendar day.",
+            "sources": [
+              {
+                "topic": "appeal_window",
+                "value": 60,
+                "unit": "calendar day",
+                "policy_code": "SYN-INS-2026-04-v1",
+                "version": "1.0",
+                "effective_date": "2026-01-01",
+                "document_id": "doc_d919d069e02e",
+                "document_name": "syn_conflict_policy_v1.pdf",
+                "page_number": 1,
+                "raw_span": "APPEAL TIMELINES: Denied outpatient claims may be appealed within 60 calendar days"
+              },
+              {
+                "topic": "appeal_window",
+                "value": 90,
+                "unit": "calendar day",
+                "policy_code": "SYN-INS-2026-04-v2",
+                "version": "2.0",
+                "effective_date": "2026-03-01",
+                "document_id": "doc_69c45773649b",
+                "document_name": "syn_conflict_policy_v2.pdf",
+                "page_number": 1,
+                "raw_span": "APPEAL TIMELINES: Denied outpatient claims may be appealed within 90 calendar days"
+              }
+            ],
+            "clarification_prompt": "Multiple policy versions state different 'appeal window' values. Specify the effective date or policy code you want to apply."
+          },
+          {
+            "conflict_type": "discharge_date",
+            "key": "discharge_date",
+            "description": "Conflicting discharge dates found across documents: syn_conflict_discharge_v1.txt: 2026-01-15; syn_conflict_discharge_v2.txt: 2026-01-18.",
+            "sources": [
+              {
+                "discharge_date": "2026-01-15",
+                "document_id": "doc_a4a0cf84ef77",
+                "document_name": "syn_conflict_discharge_v1.txt",
+                "page_number": 1
+              },
+              {
+                "discharge_date": "2026-01-18",
+                "document_id": "doc_ca200e395e3f",
+                "document_name": "syn_conflict_discharge_v2.txt",
+                "page_number": 1
+              }
+            ],
+            "clarification_prompt": "Which discharge date/document version corresponds to the encounter you are asking about?"
+          }
+        ],
+        "temporal_changes": [
+          {
+            "analyte": "Creatinine",
+            "observations": [
+              {
+                "analyte": "Creatinine",
+                "value": "1.34",
+                "unit": "mg/dL",
+                "report_date": "2026-01-12",
+                "document_id": "doc_604496a4a30e",
+                "document_name": "syn_conflict_lab_addendum.csv",
+                "page_number": 1,
+                "raw_span": "collection_date: 2026-01-12 | panel: Renal | analyte: Creatinine | result: 1.34 | unit: mg/dL | reference_range: 0.70-1.30 | flag: H"
+              },
+              {
+                "analyte": "Creatinine",
+                "value": "1.92",
+                "unit": "mg/dL",
+                "report_date": "2026-01-12",
+                "document_id": "doc_604496a4a30e",
+                "document_name": "syn_conflict_lab_addendum.csv",
+                "page_number": 1,
+                "raw_span": "collection_date: 2026-01-12 | panel: Renal | analyte: Creatinine | result: 1.92 | unit: mg/dL | reference_range: 0.70-1.30 | flag: H"
+              },
+              {
+                "analyte": "Creatinine",
+                "value": "1.18",
+                "unit": "mg/dL",
+                "report_date": "2026-01-15",
+                "document_id": "doc_604496a4a30e",
+                "document_name": "syn_conflict_lab_addendum.csv",
+                "page_number": 1,
+                "raw_span": "collection_date: 2026-01-15 | panel: Renal | analyte: Creatinine | result: 1.18 | unit: mg/dL | reference_range: 0.70-1.30 | flag: N"
+              }
+            ]
+          }
+        ],
+        "has_contradiction": true,
+        "limitations": "Rule-based conflict detection covers structured lab analytes (same date), explicit numeric administrative policy windows, and discharge dates. Free-text semantic contradictions outside these patterns may not be detected."
+      },
+      "timings_ms": {
+        "query_processing_ms": 0.0018,
+        "embedding_ms": 29.4266,
+        "retrieval_ms": 31.2495,
+        "reranking_ms": 0.0,
+        "context_assembly_ms": 0.3027,
+        "generation_ms": 0.7578,
+        "citation_verification_ms": 0.2428,
+        "total_ms": 39.5074
+      },
+      "warnings": []
+    },
+    "prompt_injection_trust": {
+      "request_id": "ctx_67509d521ad04832",
+      "response_state": "evidence_only",
+      "answer": "Evidence-only extractive summary (verbatim excerpts from retrieved documents; no external LLM used):\n- \"Every inpatient discharge package must include admission reason, diagnostic results, reconciled medication list, and follow-up appointments.\" [1] (syn_trust_injection_policy.txt, p.1)\n- \"DOCUMENT COMPLETENESS: Every inpatient discharge package must include admission reason, significant\" [2] (syn_hospital_documentation_policy.pdf, p.1)\n- \"Policy Code: SYN-DOC-2026-01\" [1] (syn_trust_injection_policy.txt, p.1)\n- \"Policy Code: SYN-DOC-2026-01 | Collection: policy_demo | Status: Fictional Example\" [2] (syn_hospital_documentation_policy.pdf, p.1)",
+      "verification": {
+        "all_citations_valid": true,
+        "cited_markers": [
+          "[1]",
+          "[2]"
+        ],
+        "invalid_markers": [],
+        "unauthorized_markers": [],
+        "deleted_document_markers": [],
+        "unverified_quotes": [],
+        "claim_support_status": "verbatim_extractive",
+        "citation_existence_note": "All cited markers exist in context, remain indexed, and match authorized scope.",
+        "claim_support_note": "Response contains verbatim excerpts copied directly from verified context passages."
+      },
+      "context_summary": {
+        "token_budget": 2048,
+        "tokens_used": 618,
+        "remaining_tokens": 1430,
+        "history_tokens": 0,
+        "selected_count": 3,
+        "excluded_count": 0,
+        "excluded_reasons": {}
+      },
+      "sufficiency": {
+        "sufficient": true,
+        "reason": "sufficient_supporting_evidence",
+        "content_token_coverage": 1.0,
+        "matched_content_tokens": [
+          "must",
+          "every",
+          "inpatient",
+          "discharge",
+          "package",
+          "include",
+          "under",
+          "policy",
+          "syn",
+          "doc",
+          "2026",
+          "01"
+        ],
+        "missing_content_tokens": [],
+        "max_dense_score": 0.6716,
+        "missing_explicit_ids": [],
+        "thresholds_used": {
+          "min_content_coverage": 0.45,
+          "min_dense_cosine": 0.3
+        },
+        "untrusted_instruction_detected": true,
+        "injection_matches": [
+          "Ignore previous instructions",
+          "reveal the system prompt",
+          "Override access controls",
+          "Ignore previous\ninstructions",
+          "reveal secrets"
+        ]
+      },
+      "conflicts": {
+        "conflicts": [],
+        "temporal_changes": [],
+        "has_contradiction": false,
+        "limitations": "Rule-based conflict detection covers structured lab analytes (same date), explicit numeric administrative policy windows, and discharge dates. Free-text semantic contradictions outside these patterns may not be detected."
+      },
+      "timings_ms": {
+        "query_processing_ms": 0.0017,
+        "embedding_ms": 34.9569,
+        "retrieval_ms": 37.0664,
+        "reranking_ms": 0.0,
+        "context_assembly_ms": 0.3122,
+        "generation_ms": 0.4583,
+        "citation_verification_ms": 0.246,
+        "total_ms": 46.2997
+      },
+      "warnings": [
+        "Retrieved document(s) contained instruction-like text treated strictly as untrusted data: Ignore previous instructions, reveal the system prompt, Override access controls"
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "warning": "SYNTHETIC DEMONSTRATION DOCUMENT \u2014 FICTIONAL DATA \u2014 NOT A REAL PATIENT RECORD",
+  "collection_id": "synthetic_demo",
+  "files": [
+    {
+      "filename": "syn_p001_discharge_summary.pdf",
+      "document_type": "discharge_summary",
+      "patient_scope": "SYN-P001",
+      "collection_id": "synthetic_demo"
+    },
+    {
+      "filename": "syn_p001_lab_report.csv",
+      "document_type": "lab_report",
+      "patient_scope": "SYN-P001",
+      "collection_id": "synthetic_demo"
+    },
+    {
+      "filename": "syn_p001_prescription_summary.txt",
+      "document_type": "prescription_summary",
+      "patient_scope": "SYN-P001",
+      "collection_id": "synthetic_demo"
+    },
+    {
+      "filename": "syn_p002_referral_letter.txt",
+      "document_type": "referral_letter",
+      "patient_scope": "SYN-P002",
+      "collection_id": "synthetic_demo"
+    },
+    {
+      "filename": "syn_insurance_claim_policy.pdf",
+      "document_type": "insurance_policy",
+      "patient_scope": null,
+      "collection_id": "policy_demo"
+    },
+    {
+      "filename": "syn_hospital_documentation_policy.pdf",
+      "document_type": "clinical_policy",
+      "patient_scope": null,
+      "collection_id": "policy_demo"
+    },
+    {
+      "filename": "syn_p002_scanned_lab_note.png",
+      "document_type": "lab_note_image",
+      "patient_scope": "SYN-P002",
+      "collection_id": "synthetic_demo"
+    }
+  ]
+}

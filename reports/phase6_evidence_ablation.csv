@@ -1,0 +1,6 @@
+strategy,run_id,task_completion,citation_precision,citation_recall,direct_factual_contains_em,direct_factual_token_f1,evidence_coverage,correct_abstention,incorrect_abstention,document_trust,isolation,failure_count,mean_latency_ms,p95_latency_ms
+raw_overlap,rageval_20261228_111003_6b1628,0.7581,0.7325,0.9342,0.5333,0.0844,0.8724,0.8,0.0263,1.0,0.7778,15,24.66,35.46
+idf_weighted,,0.7903,0.6667,0.9211,0.6667,0.0941,0.8761,0.8,0.0789,1.0,0.7778,13,26.89,40.09
+bm25_sentence,,0.7903,0.6667,0.9211,0.6667,0.0916,0.8761,0.8,0.0789,1.0,0.7778,13,26.04,37.47
+semantic_sentence,,0.7742,0.4868,0.9123,0.6,0.0664,0.8761,0.8,0.0789,1.0,0.7778,14,237.28,772.08
+hybrid_sentence,,0.7903,0.5132,0.9211,0.6667,0.0767,0.8761,0.8,0.0789,1.0,0.7778,13,237.84,789.84

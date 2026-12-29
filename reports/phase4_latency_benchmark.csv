@@ -1,0 +1,9 @@
+config,mode,pool_size,passage_strategy,sample_queries,mean_preprocess_ms,mean_bm25_ms,mean_query_encode_ms,mean_faiss_ms,mean_rrf_ms,mean_rerank_ms,mean_total_ms,p50_total_ms,p95_total_ms,meets_2s_p95_target
+bm25_top10,bm25,0,,30,0.004,8.632,0.0,0.0,0.0,0.0,8.69,7.83,15.56,True
+dense_top10,dense,0,,30,0.005,0.0,21.401,6.289,0.0,0.0,28.15,26.09,40.25,True
+hybrid_rrf_d100_top10,hybrid,0,,30,0.006,9.851,17.516,6.823,0.766,0.0,35.65,33.81,46.81,True
+hybrid_rerank_pool10_cp_b16,rerank,10,candidate_passage_only,30,0.004,9.142,17.104,6.511,0.746,417.973,452.07,443.91,575.03,True
+hybrid_rerank_pool20_cp_b16,rerank,20,candidate_passage_only,30,0.005,11.007,19.489,7.4,0.881,789.526,829.02,822.47,1014.96,True
+hybrid_rerank_pool20_cp_b32,rerank,20,candidate_passage_only,30,0.005,10.542,19.983,6.33,0.804,828.731,867.01,843.01,1091.75,True
+hybrid_rerank_pool30_cp_b32,rerank,30,candidate_passage_only,30,0.006,11.363,20.058,6.648,0.928,1258.447,1298.14,1253.93,1671.22,True
+hybrid_rerank_pool50_cp_b32,rerank,50,candidate_passage_only,30,0.004,10.579,20.517,6.704,1.128,2121.013,2160.68,2137.55,2565.9,False
