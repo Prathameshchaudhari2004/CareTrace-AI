@@ -406,7 +406,7 @@ def _execute_search(req: SearchRequest, db: Session) -> SearchResponse:
 
     try:
         bm25_ret, dense_ret, ns = unified_index_manager.get_retrievers_for_collection(db, req.collection_id)
-    except FileNotFoundError as exc:
+    except (FileNotFoundError, RuntimeError) as exc:
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
 
     if req.tokenizer_name and req.collection_id == BENCHMARK_COLLECTION:

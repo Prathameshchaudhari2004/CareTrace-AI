@@ -16,6 +16,7 @@ SQLite (the single source of truth).
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import shutil
@@ -37,6 +38,13 @@ from app.retrieval.hybrid import HybridRetriever
 logger = get_logger(__name__)
 
 BENCHMARK_COLLECTION = "nfcorpus"
+
+
+def _dense_deps_available() -> bool:
+    return (
+        importlib.util.find_spec("faiss") is not None
+        and importlib.util.find_spec("sentence_transformers") is not None
+    )
 
 
 def _load_records_from_db(db: Session, only_nfcorpus: bool) -> list[ChunkRecord]:
@@ -120,7 +128,15 @@ class UnifiedIndexManager:
                 return {"version": 0, "state": "corrupt"}
         return {"version": 0, "state": "missing"}
 
-    def _write_version_meta(self, version: int, state: str, doc_count: int = 0, vector_count: int = 0, note: str = "") -> None:
+    def _write_version_meta(
+        self,
+        version: int,
+        state: str,
+        doc_count: int = 0,
+        vector_count: int = 0,
+        note: str = "",
+        dense_available: bool | None = None,
+    ) -> None:
         self.user_dir.mkdir(parents=True, exist_ok=True)
         _atomic_write_json(
             self.user_version_path,
@@ -129,6 +145,7 @@ class UnifiedIndexManager:
                 "state": state,
                 "doc_count": doc_count,
                 "vector_count": vector_count,
+                "dense_available": _dense_deps_available() if dense_available is None else dense_available,
                 "model_name": DEFAULT_EMBEDDING_MODEL,
                 "updated_at": datetime.now(timezone.utc).isoformat(),
                 "note": note,
@@ -201,7 +218,8 @@ class UnifiedIndexManager:
             window_stride=192,
             device="cpu",
         )
-        if recs:
+        dense_ok = self._shared_model is not None or _dense_deps_available()
+        if recs and dense_ok:
             self._attach_shared_encoder(dense)
             tmp_dir = self.user_dir / "dense_tmp"
             if tmp_dir.exists():
@@ -211,12 +229,23 @@ class UnifiedIndexManager:
                 shutil.rmtree(self.user_dense_dir)
             os.replace(tmp_dir, self.user_dense_dir)
         else:
+            if recs and not dense_ok:
+                logger.warning(
+                    "Optional ML dependencies (faiss, sentence_transformers) unavailable; rebuilt user BM25 index only."
+                )
             if self.user_dense_dir.exists():
                 shutil.rmtree(self.user_dense_dir)
         self._user_dense = dense
 
         unique_docs = len({r.document_id for r in recs})
-        self._write_version_meta(next_ver, state="ready", doc_count=unique_docs, vector_count=len(dense.records), note=reason)
+        self._write_version_meta(
+            next_ver,
+            state="ready",
+            doc_count=unique_docs,
+            vector_count=len(dense.records),
+            note=reason,
+            dense_available=dense_ok,
+        )
         return self._read_version_meta()
 
     def add_document_incrementally(self, db: Session, doc_id: str) -> dict:
@@ -333,6 +362,11 @@ class UnifiedIndexManager:
         return self._user_bm25  # type: ignore[return-value]
 
     def get_user_dense(self, db: Session) -> DenseRetriever:
+        if self._shared_model is None and not _dense_deps_available():
+            raise RuntimeError(
+                "Optional dense retrieval dependencies (faiss-cpu, sentence-transformers) are not installed. "
+                "Install backend/requirements-ml.txt to enable dense or hybrid search."
+            )
         meta = self._read_version_meta()
         if meta.get("state") not in ("ready", "building"):
             self.rebuild_user_indexes(db, reason=f"lazy_recovery_{meta.get('state')}")
